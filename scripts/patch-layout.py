@@ -1,131 +1,212 @@
-from __future__ import annotations
-
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-ADSENSE_HEAD = '''
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5656416032906373" crossorigin="anonymous"></script>
-    <meta name="google-adsense-account" content="ca-pub-5656416032906373">
-'''
+LISTING_PAGES = {
+    'algerien',
+    'salads',
+    'diet',
+    'traditional-desserts',
+    'modern-desserts',
+}
 
 ADS = {
-    'fluid-01': '''<div class="ad-container ad-container--fluid" data-ad-priority="normal" aria-label="إعلان"><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-fr+56+4k-d4+74" data-ad-client="ca-pub-5656416032906373" data-ad-slot="7867079394"></ins></div>''',
-    'image-01': '''<div class="ad-container ad-container--secondary" data-ad-priority="low" aria-label="إعلان"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5656416032906373" data-ad-slot="3143411927" data-ad-format="auto" data-full-width-responsive="true"></ins></div>''',
-    'fluid-02': '''<div class="ad-container ad-container--fluid" data-ad-priority="normal" aria-label="إعلان"><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-h9-h+8-jr+r8" data-ad-client="ca-pub-5656416032906373" data-ad-slot="8546947691"></ins></div>''',
-    'image-02': '''<div class="ad-container ad-container--secondary" data-ad-priority="low" aria-label="إعلان"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5656416032906373" data-ad-slot="1760836049" data-ad-format="auto" data-full-width-responsive="true"></ins></div>''',
-    'autorelaxed': '''<div class="ad-container ad-container--autorelaxed" data-ad-priority="normal" aria-label="إعلان"><ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-5656416032906373" data-ad-slot="6528123169"></ins></div>''',
+    'home-fluid': {
+        'kind': 'in-feed',
+        'format': 'fluid',
+        'layout_key': '-fr+56+4k-d4+74',
+        'slot': '7867079394',
+    },
+    'home-display': {
+        'kind': 'display',
+        'format': 'auto',
+        'responsive': True,
+        'slot': '3143411927',
+    },
+    'listing-fluid': {
+        'kind': 'in-feed',
+        'format': 'fluid',
+        'layout_key': '-h9-h+8-jr+r8',
+        'slot': '8546947691',
+    },
+    'listing-display': {
+        'kind': 'display',
+        'format': 'auto',
+        'responsive': True,
+        'slot': '1760836049',
+    },
+    'info-fluid': {
+        'kind': 'in-feed',
+        'format': 'fluid',
+        'layout_key': '-h6-l+d-jc+qd',
+        'slot': '6152718642',
+    },
+    'recipe-display': {
+        'kind': 'display',
+        'format': 'auto',
+        'responsive': True,
+        'slot': '5508509362',
+    },
+    'article-primary': {
+        'kind': 'in-article',
+        'format': 'fluid',
+        'layout': 'in-article',
+        'slot': '6118497380',
+    },
+    'article-secondary': {
+        'kind': 'in-article',
+        'format': 'fluid',
+        'layout': 'in-article',
+        'slot': '7319898418',
+    },
+    'multiplex': {
+        'kind': 'multiplex',
+        'format': 'autorelaxed',
+        'slot': '6528123169',
+    },
 }
 
 
-def paths_for(path: Path) -> dict[str, str]:
-    if path.parent.name == 'pages' or path.parent.name == 'recipes':
-        return {
-            'home': '../index.html',
-            'about': '../pages/about.html',
-            'contact': '../pages/contact.html',
-            'privacy': '../pages/privacy.html',
-            'algerien': '../pages/algerien.html',
-            'salads': '../pages/salads.html',
-            'diet': '../pages/diet.html',
-            'traditional': '../pages/traditional-desserts.html',
-            'modern': '../pages/modern-desserts.html',
-            'logo': '../icons/logo kozina.webp',
-            'ads': '../javascript/ads.js',
-            'logo_alt': 'كوزينة DZ',
-        }
-    return {
-        'home': 'index.html',
-        'about': 'pages/about.html',
-        'contact': 'pages/contact.html',
-        'privacy': 'pages/privacy.html',
-        'algerien': 'pages/algerien.html',
-        'salads': 'pages/salads.html',
-        'diet': 'pages/diet.html',
-        'traditional': 'pages/traditional-desserts.html',
-        'modern': 'pages/modern-desserts.html',
-        'logo': 'icons/logo kozina.webp',
-        'ads': 'javascript/ads.js',
-        'logo_alt': 'كوزينة DZ',
-    }
+def page_type(path: Path) -> str:
+    if path == ROOT / 'index.html':
+        return 'home'
+    if path.parent.name == 'recipes':
+        return 'recipe'
+    if path.parent.name == 'pages' and path.stem in LISTING_PAGES:
+        return 'listing'
+    return 'info'
 
 
-def footer(path: Path) -> str:
-    p = paths_for(path)
-    return f'''<footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-col footer-brand">
-                <img src="{p['logo']}" alt="{p['logo_alt']}" class="footer-logo" loading="lazy">
-                <h3>مطبخ الجزائر</h3>
-                <p>وصفات جزائرية تقليدية وعصرية، بمقادير واضحة وخطوات سهلة تناسب كل بيت.</p>
-                <a class="footer-cta" href="https://forms.gle/DkJgvCXinp5bcagM7" target="_blank" rel="noopener noreferrer"><i class="fas fa-utensils" aria-hidden="true"></i> أضف وصفتك</a>
-            </div>
-            <div class="footer-col">
-                <h3>استكشف الوصفات</h3>
-                <ul>
-                    <li><a href="{p['home']}">الرئيسية</a></li>
-                    <li><a href="{p['algerien']}">طبخ جزائري</a></li>
-                    <li><a href="{p['salads']}">سلطات صحية</a></li>
-                    <li><a href="{p['diet']}">حميات غذائية</a></li>
-                    <li><a href="{p['traditional']}">حلويات تقليدية</a></li>
-                    <li><a href="{p['modern']}">حلويات عصرية</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>معلومات الموقع</h3>
-                <ul>
-                    <li><a href="{p['about']}">من نحن</a></li>
-                    <li><a href="{p['contact']}">اتصل بنا</a></li>
-                    <li><a href="{p['privacy']}">سياسة الخصوصية</a></li>
-                </ul>
-                <p class="footer-note">نحافظ على وصفات مفيدة، قراءة مريحة، وتجربة بسيطة.</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 كوزينة DZ. جميع الحقوق محفوظة.</p>
-            <a href="{p['privacy']}">الخصوصية</a>
-        </div>
-    </footer>'''
+def prefix_for(path: Path) -> str:
+    return '../' if path.parent.name in {'pages', 'recipes'} else ''
 
 
-def ad_script(path: Path) -> str:
-    return f'<script src="{paths_for(path)["ads"]}" defer></script>'
+def ad_markup(name: str) -> str:
+    config = ADS[name]
+    attrs = [
+        f'class="ad-slot ad-slot--{config["kind"]}"',
+        f'data-kozina-ad="{name}"',
+        f'data-ad-kind="{config["kind"]}"',
+        f'data-ad-slot="{config["slot"]}"',
+        'aria-label="إعلان"',
+    ]
+    ad_attrs = [
+        'class="adsbygoogle"',
+        'style="display:block"',
+        'data-ad-client="ca-pub-5656416032906373"',
+        f'data-ad-slot="{config["slot"]}"',
+        f'data-ad-format="{config["format"]}"',
+    ]
+    if config.get('layout_key'):
+        ad_attrs.append(f'data-ad-layout-key="{config["layout_key"]}"')
+    if config.get('layout'):
+        ad_attrs.append(f'data-ad-layout="{config["layout"]}"')
+    if config.get('responsive'):
+        ad_attrs.append('data-full-width-responsive="true"')
+    if config['kind'] == 'in-article':
+        ad_attrs[1] = 'style="display:block; text-align:center;"'
+    return f'<section {" ".join(attrs)}>\n  <ins {" ".join(ad_attrs)}></ins>\n</section>'
+
+
+def remove_legacy_tags(text: str) -> str:
+    patterns = [
+        r'\s*<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->',
+        r'\s*<!-- AMP Analytics -->.*?<\/script>',
+        r'\s*<amp-analytics\b[^>]*>.*?<\/amp-analytics>',
+        r'\s*<!-- Google tag \(gtag\.js\) -->.*?<script[^>]+googletagmanager/gtag/js[^>]*><\/script>.*?<script>.*?gtag\([\'\"]config[\'\"].*?<\/script>',
+        r'\s*<script[^>]*src=["\'][^"\']*googletagmanager/gtag/js[^"\']*["\'][^>]*>\s*</script>',
+        r'\s*<script>\s*window\.dataLayer\s*=.*?gtag\([\'\"]config[\'\"].*?<\/script>',
+        r'\s*<!-- Google AdSense -->.*?<meta\s+name="google-adsense-account"[^>]*>',
+        r'\s*<script[^>]+pagead\.googlesyndication\.com[^>]*><\/script>',
+        r'\s*<meta\s+name="google-adsense-account"[^>]*>',
+        r'\s*<script[^>]+(?:javascript/)?ads\.js[^>]*><\/script>',
+        r'\s*<div\s+class="ad-container[^>]*>.*?<\/div>',
+        r'\s*<section\s+class="ad-slot[^>]*data-kozina-ad="[^"]+"[^>]*>.*?<\/section>',
+    ]
+    for pattern in patterns:
+        text = re.sub(pattern, '', text, flags=re.IGNORECASE | re.DOTALL)
+    return text
+
+
+def add_body_metadata(text: str, kind: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        attrs = re.sub(r'\sdata-ads-page=(?:"[^"]*"|\'[^\']*\')', '', match.group('attrs'))
+        return f'<body{attrs} data-ads-page="{kind}">'
+
+    return re.sub(r'<body(?P<attrs>[^>]*)>', replace, text, count=1, flags=re.IGNORECASE)
+
+
+def add_shared_assets(text: str, path: Path) -> str:
+    prefix = prefix_for(path)
+    css = f'{prefix}style/ads.css'
+    loader = f'{prefix}javascript/site-tags.js'
+    if css not in text:
+        text = text.replace('</head>', f'  <link rel="stylesheet" href="{css}">\n</head>', 1)
+    if loader not in text:
+        text = text.replace('</head>', f'  <script src="{loader}" defer></script>\n</head>', 1)
+    return text
+
+
+def insert_before_footer(text: str, blocks: list[str]) -> str:
+    footer = re.search(r'<footer\b', text, flags=re.IGNORECASE)
+    if not footer:
+        return text
+    content = '\n'.join(blocks) + '\n'
+    return text[:footer.start()] + content + text[footer.start():]
+
+
+def insert_after_first_section(text: str, block: str) -> str:
+    main = re.search(r'<main\b[^>]*>', text, flags=re.IGNORECASE)
+    if not main:
+        return text
+    section_end = text.find('</section>', main.end())
+    if section_end == -1:
+        return text
+    insert_at = section_end + len('</section>')
+    return text[:insert_at] + '\n' + block + text[insert_at:]
+
+
+def insert_after_cards_grid(text: str, block: str) -> str:
+    match = re.search(r'<div\b[^>]*class="[^"]*cards-grid[^"]*"[^>]*>\s*</div>', text, flags=re.IGNORECASE)
+    if not match:
+        return text
+    return text[:match.end()] + '\n' + block + text[match.end():]
+
+
+def insert_after_class_section(text: str, class_name: str, block: str) -> str:
+    match = re.search(rf'<section\b[^>]*class="[^"]*{re.escape(class_name)}[^"]*"[^>]*>.*?</section>', text, flags=re.IGNORECASE | re.DOTALL)
+    if not match:
+        return text
+    return text[:match.end()] + '\n' + block + text[match.end():]
+
+
+def add_ad_layout(text: str, kind: str) -> str:
+    if kind == 'home':
+        text = insert_after_first_section(text, ad_markup('home-fluid'))
+        text = text.replace('</main>', ad_markup('home-display') + '\n</main>', 1)
+        return insert_before_footer(text, [ad_markup('multiplex')])
+    if kind == 'listing':
+        text = insert_after_cards_grid(text, ad_markup('listing-fluid'))
+        return insert_before_footer(text, [ad_markup('listing-display'), ad_markup('multiplex')])
+    if kind == 'recipe':
+        text = insert_after_class_section(text, 'recipe-description', ad_markup('article-primary'))
+        text = insert_after_class_section(text, 'recipe-method', ad_markup('article-secondary'))
+        return insert_before_footer(text, [ad_markup('recipe-display')])
+    return insert_before_footer(text, [ad_markup('info-fluid'), ad_markup('multiplex')])
 
 
 def patch(path: Path) -> None:
     text = path.read_text(encoding='utf-8')
-    text = re.sub(r'\s*<!-- Google AdSense -->.*?<meta name="google-adsense-account"[^>]*>', '', text, flags=re.S | re.I)
-    text = re.sub(r'\s*<script[^>]+pagead2\.googlesyndication\.com[^>]*></script>', '', text, flags=re.S | re.I)
-    text = re.sub(r'\s*<meta name="google-adsense-account"[^>]*>', '', text, flags=re.I)
-    text = re.sub(r'\s*<div class="ad-container(?: [^"]*)?"[^>]*>.*?</div>', '', text, flags=re.S | re.I)
-    text = text.replace('</head>', ADSENSE_HEAD + '\n</head>', 1)
-
-    existing_footer = re.search(r'<footer\b.*?</footer>', text, flags=re.S | re.I)
-    if existing_footer:
-        text = text[:existing_footer.start()] + footer(path) + text[existing_footer.end():]
-    else:
-        text = text.replace('</body>', footer(path) + '\n</body>', 1)
-
-    ads_before_main_end = '\n' + ADS['fluid-02'] + '\n' + ADS['image-02'] + '\n'
-    ads_before_footer = '\n' + ADS['image-01'] + '\n' + ADS['autorelaxed'] + '\n'
-    main_match = re.search(r'<main\b[^>]*>', text, flags=re.I)
-    if main_match:
-        content_start = main_match.end()
-        section_end = text.find('</section>', content_start)
-        insert_at = section_end + len('</section>') if section_end != -1 else content_start
-        text = text[:insert_at] + '\n' + ADS['fluid-01'] + text[insert_at:]
-        text = text.replace('</main>', ads_before_main_end + '</main>', 1)
-    text = text.replace('<footer class="site-footer">', ads_before_footer + '<footer class="site-footer">', 1)
-
-    script_marker = ad_script(path)
-    if script_marker not in text:
-        text = text.replace('</body>', script_marker + '\n</body>', 1)
+    kind = page_type(path)
+    text = remove_legacy_tags(text)
+    text = add_body_metadata(text, kind)
+    text = add_shared_assets(text, path)
+    text = add_ad_layout(text, kind)
     path.write_text(text, encoding='utf-8')
 
 
 pages = [ROOT / 'index.html', *sorted((ROOT / 'pages').glob('*.html')), *sorted((ROOT / 'recipes').glob('*.html'))]
 for page in pages:
     patch(page)
-print(f'Patched {len(pages)} HTML pages with shared footer and AdSense layout.')
+print(f'Centralized tags and ad layout in {len(pages)} HTML pages.')

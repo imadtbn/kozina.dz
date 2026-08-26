@@ -65,6 +65,23 @@ def video_embed(value: str, title: str) -> str:
     return f'''<div class="video-container" data-platform="{platform.lower()}"><iframe src="{esc(embed_url)}" title="فيديو طريقة تحضير {title} على {platform}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'''
 
 
+def ad_block(slot: str, kind: str, ad_format: str = 'auto', layout_key: str = '', layout: str = '', responsive: bool = False) -> str:
+    attrs = [
+        f'class="adsbygoogle"',
+        'style="display:block; text-align:center;"' if layout else 'style="display:block"',
+        'data-ad-client="ca-pub-5656416032906373"',
+        f'data-ad-slot="{slot}"',
+        f'data-ad-format="{ad_format}"',
+    ]
+    if layout_key:
+        attrs.append(f'data-ad-layout-key="{layout_key}"')
+    if layout:
+        attrs.append(f'data-ad-layout="{layout}"')
+    if responsive:
+        attrs.append('data-full-width-responsive="true"')
+    return f'<section class="ad-slot ad-slot--{kind}" data-kozina-ad="{kind}-{slot}" data-ad-kind="{kind}" data-ad-slot="{slot}" aria-label="إعلان"><ins {" ".join(attrs)}></ins></section>'
+
+
 def schema(recipe: dict) -> str:
     data = {
         '@context': 'https://schema.org',
@@ -117,9 +134,11 @@ def render(recipe: dict) -> str:
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style/style-main.css">
   <link rel="stylesheet" href="../style/commun-recipes-pages.css">
+  <link rel="stylesheet" href="../style/ads.css">
+  <script src="../javascript/site-tags.js" defer></script>
   <script type="application/ld+json">{schema(recipe)}</script>
 </head>
-<body>
+<body data-ads-page="recipe">
   <header class="sub-header">
     <nav class="navbar" aria-label="التنقل الرئيسي">
       <a class="logo" href="../index.html"><img src="../icons/logo kozina.webp" alt="كوزينة DZ" class="logo-img"><span class="logo-title">المطبخ الجزائري</span></a>
@@ -148,7 +167,9 @@ def render(recipe: dict) -> str:
       <div class="recipe-layout">
         <div class="recipe-primary">
           <section class="recipe-description"><h2>عن الوصفة</h2><p itemprop="description">{description}</p></section>
+          {ad_block('6118497380', 'in-article', 'fluid', layout='in-article')}
           <section class="recipe-method"><h2>طريقة التحضير</h2><ol itemprop="recipeInstructions">{method}</ol></section>
+          {ad_block('7319898418', 'in-article', 'fluid', layout='in-article')}
 {video}
         </div>
         <aside class="recipe-sidebar">
@@ -159,7 +180,8 @@ def render(recipe: dict) -> str:
       <p class="recipe-back"><a class="back-link" href="../index.html">العودة إلى الوصفات</a></p>
     </article>
   </main>
-  <footer><div class="footer-container"><div class="footer-col footer-brand"><img src="../icons/logo kozina.webp" alt="كوزينة DZ" class="footer-logo"><h3>مطبخ الجزائر</h3><p>موقع يقدم أشهى الوصفات الجزائرية التقليدية والعصرية، مع خيارات صحية تلائم جميع الأنظمة الغذائية.</p></div><div class="footer-col"><h3>روابط سريعة</h3><ul><li><a href="../index.html">الرئيسية</a></li><li><a href="../pages/about.html">من نحن</a></li><li><a href="../pages/contact.html">اتصل بنا</a></li><li><a href="../pages/privacy.html">سياسة الخصوصية</a></li></ul></div></div><div class="copyright"><p>© 2026 كوزينة DZ. جميع الحقوق محفوظة.</p></div></footer>
+  {ad_block('5508509362', 'display', responsive=True)}
+  <footer class="site-footer"><div class="footer-container"><div class="footer-col footer-brand"><img src="../icons/logo kozina.webp" alt="كوزينة DZ" class="footer-logo"><h3>مطبخ الجزائر</h3><p>موقع يقدم أشهى الوصفات الجزائرية التقليدية والعصرية، مع خيارات صحية تلائم جميع الأنظمة الغذائية.</p></div><div class="footer-col"><h3>روابط سريعة</h3><ul><li><a href="../index.html">الرئيسية</a></li><li><a href="../pages/about.html">من نحن</a></li><li><a href="../pages/contact.html">اتصل بنا</a></li><li><a href="../pages/privacy.html">سياسة الخصوصية</a></li></ul></div></div><div class="copyright"><p>© 2026 كوزينة DZ. جميع الحقوق محفوظة.</p></div></footer>
   <script src="../javascript/commun.js"></script>
   <script src="../javascript/video-utils.js"></script>
   <script src="../javascript/share.js"></script>
