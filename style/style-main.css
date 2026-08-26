@@ -1359,32 +1359,6 @@ a:focus-visible,
     font-size: .88rem;
 }
 
-.ad-container {
-    display: block;
-    width: min(100% - 2rem, 1080px);
-    min-height: 0;
-    margin: 1.25rem auto;
-    padding: .35rem 0;
-    overflow: hidden;
-    border-radius: 10px;
-    background: rgba(248, 249, 250, .45);
-    text-align: center;
-}
-
-.ad-container--fluid {
-    min-height: 90px;
-}
-
-.ad-container--secondary {
-    min-height: 70px;
-}
-
-.ad-container--autorelaxed {
-    margin-top: 2rem;
-    margin-bottom: 0;
-    min-height: 90px;
-}
-
 .recipe-back {
     display: flex;
     justify-content: center;
@@ -1442,10 +1416,5 @@ a:focus-visible,
         flex-direction: column;
         justify-content: center;
         text-align: center;
-    }
-
-    .ad-container {
-        width: min(100% - 1rem, 1080px);
-        margin: 1rem auto;
     }
 }
