@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kozina-dz-v4';
+const CACHE_NAME = 'kozina-dz-v5';
 const BASE_PATH = new URL('./', self.registration.scope).pathname;
 const APP_SHELL = [
   BASE_PATH,
