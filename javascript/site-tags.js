@@ -6,7 +6,7 @@
     'use strict';
 
     var CONFIG = {
-        gtmId: 'GTM-T3CDQHBM',
+        gtmId: 'GTM-THCFQL4M',
         // معرّف GA4 للتوثيق فقط؛ تشغيل Google Analytics يتم عبر Google tag داخل GTM.
         ga4Id: 'G-PJ31N78DQC',
         adsenseClient: 'ca-pub-5656416032906373',

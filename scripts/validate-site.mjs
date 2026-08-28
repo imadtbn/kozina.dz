@@ -41,7 +41,7 @@ const contentPages = [
 const centralLoaderPath = path.join(root, 'javascript', 'site-tags.js');
 const centralLoader = fs.readFileSync(centralLoaderPath, 'utf8');
 for (const required of [
-  "gtmId: 'GTM-T3CDQHBM'",
+  "gtmId: 'GTM-THCFQL4M'",
   "ga4Id: 'G-PJ31N78DQC'",
   "adsenseClient: 'ca-pub-5656416032906373'",
   "clarityId: 'xxxxxxxx',",
