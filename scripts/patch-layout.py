@@ -257,7 +257,7 @@ def add_recipe_engagement(text: str, path: Path) -> str:
     if 'data-share="print"' not in text:
         text = text.replace(
             '<button type="button" data-share="copy">نسخ الرابط</button>',
-            '<button type="button" data-share="copy">نسخ الرابط</button><button type="button" data-share="print"><i class="fas fa-print" aria-hidden="true"></i> طباعة الوصفة</button>',
+            '<button type="button" data-share="copy">نسخ الرابط</button><button type="button" data-share="x">X</button><button type="button" data-share="pinterest">Pinterest</button><button type="button" data-share="print"><i class="fas fa-print" aria-hidden="true"></i> طباعة الوصفة</button>',
             1,
         )
     return text
