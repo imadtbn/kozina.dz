@@ -4,7 +4,7 @@
     "title": "سلطة الكينوا بالخضار",
     "category": "modern",
     "badge": "تقليدي",
-    "image": "https://via.placeholder.com/300x200",
+    "image": "images/recipes/salad.svg",
     "ingredients": [
       {
         "name": "كينوا",
@@ -28,29 +28,36 @@
         "order": 3
       },
       {
-        "name": "فلفل ألوان",
+        "name": "فلفل حلو",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 4
       },
       {
-        "name": "ليمون",
+        "name": "بقدونس",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 5
       },
       {
-        "name": "زيت زيتون",
+        "name": "عصير ليمون",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 6
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
       }
     ],
-    "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
-    "description": "وصفة سلطة الكينوا المنعشة والمثالية للرجيم. غنية بالألياف والبروتين.",
+    "method": "1. تُغسل الكينوا وتُطهى في الماء حتى تلين ثم تُترك لتبرد. 2. يُقطع الخيار والطماطم والفلفل إلى مكعبات صغيرة. 3. تُمزج الخضار مع الكينوا والبقدونس. 4. يُضاف الليمون وزيت الزيتون والملح ثم تُبرّد قبل التقديم.",
+    "description": "سلطة باردة تجمع الكينوا مع الخضار الطازجة والليمون، وتصلح كطبق جانبي أو وجبة خفيفة.",
     "video": "https://www.youtube.com/embed/dQw4w9WgXcQ",
     "author": "أخصائية تغذية",
     "authorLink": "https://instagram.com/nutri.alia",
@@ -59,27 +66,22 @@
     "steps": [
       {
         "order": 1,
-        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "text": "تُغسل الكينوا وتُطهى في الماء حتى تلين ثم تُترك لتبرد.",
         "durationMinutes": null
       },
       {
         "order": 2,
-        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "text": "يُقطع الخيار والطماطم والفلفل إلى مكعبات صغيرة.",
         "durationMinutes": null
       },
       {
         "order": 3,
-        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "text": "تُمزج الخضار مع الكينوا والبقدونس.",
         "durationMinutes": null
       },
       {
         "order": 4,
-        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 5,
-        "text": "قدّمه بارداً.",
+        "text": "يُضاف الليمون وزيت الزيتون والملح ثم تُبرّد قبل التقديم.",
         "durationMinutes": null
       }
     ],
@@ -88,17 +90,18 @@
     "servings": null,
     "difficulty": null,
     "relatedSlugs": [],
-    "collection": "salads"
+    "collection": "salads",
+    "editorialNote": "مقادير مرنة حسب حجم الحصة والذوق؛ لا تمثل ادعاءً غذائياً أو وصفة علاجية."
   },
   {
     "id": 2,
-    "title": "شوربة عدس بالخضار",
+    "title": "سلطة العدس الباردة",
     "category": "modern",
     "badge": "تقليدي",
-    "image": "https://via.placeholder.com/300x200",
+    "image": "images/recipes/salad.svg",
     "ingredients": [
       {
-        "name": "عدس",
+        "name": "عدس أخضر",
         "quantity": null,
         "unit": null,
         "note": "",
@@ -112,14 +115,296 @@
         "order": 2
       },
       {
-        "name": "كرفس",
+        "name": "بصل أخضر",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 3
       },
       {
-        "name": "بصل",
+        "name": "بقدونس",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "كمون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      }
+    ],
+    "method": "1. يُسلق العدس حتى ينضج مع بقائه متماسكاً ثم يُصفّى ويُبرّد. 2. يُبشر الجزر ويُفرم البصل الأخضر والبقدونس. 3. يُمزج العدس مع الخضار في وعاء. 4. يُتبل بالليمون وزيت الزيتون والكمون والملح ويُقدّم بارداً.",
+    "description": "سلطة عدس مشبعة مع الجزر والبصل الأخضر والكمون، تقدم باردة بعد أن يبرد العدس.",
+    "video": null,
+    "author": "أمل",
+    "authorLink": "https://facebook.com/amel.chef",
+    "date": "2024-03-18",
+    "slug": "soupe-lentilles-legumes",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُسلق العدس حتى ينضج مع بقائه متماسكاً ثم يُصفّى ويُبرّد.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُبشر الجزر ويُفرم البصل الأخضر والبقدونس.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "يُمزج العدس مع الخضار في وعاء.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "يُتبل بالليمون وزيت الزيتون والكمون والملح ويُقدّم بارداً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads",
+    "editorialNote": "مقادير مرنة حسب حجم الحصة والذوق؛ لا تمثل ادعاءً غذائياً أو وصفة علاجية."
+  },
+  {
+    "id": 3,
+    "title": "سلطة الدجاج المشوي بالخضار",
+    "category": "diet",
+    "badge": "نظام عذائي",
+    "image": "images/recipes/salad.svg",
+    "ingredients": [
+      {
+        "name": "صدر دجاج",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "خس",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "طماطم كرزية",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "خيار",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "ذرة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      }
+    ],
+    "method": "1. يُتبل الدجاج بالملح والفلفل والليمون ثم يُشوى حتى ينضج تماماً. 2. يُترك الدجاج ليرتاح قليلاً ثم يُقطع شرائح. 3. يُغسل الخس والخيار والطماطم وتُجهز الذرة. 4. تُرتب الخضار ويضاف الدجاج ثم تتبيلة الليمون وزيت الزيتون.",
+    "description": "سلطة بالدجاج المشوي والخضار الورقية والطماطم، مع تتبيلة الليمون وزيت الزيتون.",
+    "video": null,
+    "author": "كريم",
+    "authorLink": "https://twitter.com/karim_fit",
+    "date": "2024-03-15",
+    "slug": "poulet-grille-aux-legumes-salade",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُتبل الدجاج بالملح والفلفل والليمون ثم يُشوى حتى ينضج تماماً.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُترك الدجاج ليرتاح قليلاً ثم يُقطع شرائح.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "يُغسل الخس والخيار والطماطم وتُجهز الذرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تُرتب الخضار ويضاف الدجاج ثم تتبيلة الليمون وزيت الزيتون.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads",
+    "editorialNote": "مقادير مرنة حسب حجم الحصة والذوق؛ لا تمثل ادعاءً غذائياً أو وصفة علاجية."
+  },
+  {
+    "id": 4,
+    "title": "سلطة البطاطا باللحم والجبن",
+    "category": "diet",
+    "badge": "نظام عذائي",
+    "image": "images/recipes/salad.svg",
+    "ingredients": [
+      {
+        "name": "بطاطا",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "لحم بقري مطهو",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "جبن أبيض",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "خيار",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "بقدونس",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      }
+    ],
+    "method": "1. تُسلق البطاطا حتى تنضج ثم تُقطع مكعبات. 2. يُفتت اللحم المطهو إلى قطع صغيرة. 3. يُقطع الخيار والطماطم ويُفرم البقدونس. 4. تُمزج المكونات ويضاف الجبن وزيت الزيتون والملح والفلفل.",
+    "description": "سلطة دافئة من البطاطا المسلوقة وقطع اللحم المطهو والجبن، تقدم كطبق جانبي.",
+    "video": "https://www.youtube.com/embed/3JZ_D3ELwOQ",
+    "author": "محمد",
+    "authorLink": "https://instagram.com/mohamed_kitchen",
+    "date": "2024-03-17",
+    "slug": "gratin-viande-fromage-salade",
+    "steps": [
+      {
+        "order": 1,
+        "text": "تُسلق البطاطا حتى تنضج ثم تُقطع مكعبات.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُفتت اللحم المطهو إلى قطع صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "يُقطع الخيار والطماطم ويُفرم البقدونس.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تُمزج المكونات ويضاف الجبن وزيت الزيتون والملح والفلفل.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads",
+    "editorialNote": "مقادير مرنة حسب حجم الحصة والذوق؛ لا تمثل ادعاءً غذائياً أو وصفة علاجية."
+  },
+  {
+    "id": 5,
+    "title": "سلطة البطاطا بالأعشاب",
+    "category": "traditional",
+    "badge": "عصري",
+    "image": "images/recipes/salad.svg",
+    "ingredients": [
+      {
+        "name": "بطاطا",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "زبادي طبيعي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "بقدونس",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "نعناع",
         "quantity": null,
         "unit": null,
         "note": "",
@@ -133,267 +418,22 @@
         "order": 5
       },
       {
-        "name": "كمون",
+        "name": "عصير ليمون",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 6
-      }
-    ],
-    "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
-    "description": "شوربة عدس شهية ومشبعة، منخفضة السعرات ومناسبة للدايت.",
-    "video": null,
-    "author": "أمل",
-    "authorLink": "https://facebook.com/amel.chef",
-    "date": "2024-03-18",
-    "slug": "soupe-lentilles-legumes",
-    "steps": [
-      {
-        "order": 1,
-        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-        "durationMinutes": null
-      },
-      {
-        "order": 2,
-        "text": "قطّع الخضار إلى مكعبات صغيرة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 3,
-        "text": "اخلط الكينوا مع الخضار في وعاء.",
-        "durationMinutes": null
-      },
-      {
-        "order": 4,
-        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 5,
-        "text": "قدّمه بارداً.",
-        "durationMinutes": null
-      }
-    ],
-    "prepTimeMinutes": null,
-    "cookTimeMinutes": null,
-    "servings": null,
-    "difficulty": null,
-    "relatedSlugs": [],
-    "collection": "salads"
-  },
-  {
-    "id": 3,
-    "title": "صدر دجاج مشوي بالخضار",
-    "category": "diet",
-    "badge": "نظام عذائي",
-    "image": "https://via.placeholder.com/300x200",
-    "ingredients": [
-      {
-        "name": "صدر دجاج",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 1
-      },
-      {
-        "name": "بروكلي",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 2
-      },
-      {
-        "name": "جزر",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 3
-      },
-      {
-        "name": "بهارات",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 4
       },
       {
         "name": "زيت زيتون",
         "quantity": null,
         "unit": null,
         "note": "",
-        "order": 5
+        "order": 7
       }
     ],
-    "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
-    "description": "وجبة متكاملة غنية بالبروتين وقليلة الدهون.",
-    "video": null,
-    "author": "كريم",
-    "authorLink": "https://twitter.com/karim_fit",
-    "date": "2024-03-15",
-    "slug": "poulet-grille-aux-legumes-salade",
-    "steps": [
-      {
-        "order": 1,
-        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-        "durationMinutes": null
-      },
-      {
-        "order": 2,
-        "text": "قطّع الخضار إلى مكعبات صغيرة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 3,
-        "text": "اخلط الكينوا مع الخضار في وعاء.",
-        "durationMinutes": null
-      },
-      {
-        "order": 4,
-        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 5,
-        "text": "قدّمه بارداً.",
-        "durationMinutes": null
-      }
-    ],
-    "prepTimeMinutes": null,
-    "cookTimeMinutes": null,
-    "servings": null,
-    "difficulty": null,
-    "relatedSlugs": [],
-    "collection": "salads"
-  },
-  {
-    "id": 4,
-    "title": "مخبوز باللحم والجبن",
-    "category": "diet",
-    "badge": "نظام عذائي",
-    "image": "https://via.placeholder.com/300x200",
-    "ingredients": [
-      {
-        "name": "لحم مفروم",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 1
-      },
-      {
-        "name": "جبن مبشور",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 2
-      },
-      {
-        "name": "عجينة",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 3
-      },
-      {
-        "name": "كريمة",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 4
-      },
-      {
-        "name": "بيض",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 5
-      }
-    ],
-    "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
-    "description": "وصفة غنية بالسعرات الحرارية لمن يعانون من النحافة.",
-    "video": "https://www.youtube.com/embed/3JZ_D3ELwOQ",
-    "author": "محمد",
-    "authorLink": "https://instagram.com/mohamed_kitchen",
-    "date": "2024-03-17",
-    "slug": "gratin-viande-fromage-salade",
-    "steps": [
-      {
-        "order": 1,
-        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-        "durationMinutes": null
-      },
-      {
-        "order": 2,
-        "text": "قطّع الخضار إلى مكعبات صغيرة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 3,
-        "text": "اخلط الكينوا مع الخضار في وعاء.",
-        "durationMinutes": null
-      },
-      {
-        "order": 4,
-        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 5,
-        "text": "قدّمه بارداً.",
-        "durationMinutes": null
-      }
-    ],
-    "prepTimeMinutes": null,
-    "cookTimeMinutes": null,
-    "servings": null,
-    "difficulty": null,
-    "relatedSlugs": [],
-    "collection": "salads"
-  },
-  {
-    "id": 5,
-    "title": "بطاطا مهروسة بالزبدة والكريمة",
-    "category": "traditional",
-    "badge": "عصري",
-    "image": "https://via.placeholder.com/300x200",
-    "ingredients": [
-      {
-        "name": "بطاطس",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 1
-      },
-      {
-        "name": "زبدة",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 2
-      },
-      {
-        "name": "كريمة طبخ",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 3
-      },
-      {
-        "name": "جبن",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 4
-      },
-      {
-        "name": "ملح",
-        "quantity": null,
-        "unit": null,
-        "note": "",
-        "order": 5
-      }
-    ],
-    "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
-    "description": "بطاطا مهروسة كريمية غنية بالدهون الصحية.",
+    "method": "1. تُسلق البطاطا وتُهرس هرساً خشناً بعد تصفيتها. 2. يُمزج الزبادي مع الثوم والليمون وزيت الزيتون. 3. يُضاف البقدونس والنعناع المفرومان إلى الصلصة. 4. تُقلب الصلصة مع البطاطا وتُبرّد قبل التقديم.",
+    "description": "سلطة بطاطا طرية مع الزبادي والأعشاب والليمون، بديلاً عن تقديم البطاطا المهروسة وحدها.",
     "video": null,
     "author": "سلمى",
     "authorLink": "https://facebook.com/salma.recipes",
@@ -402,27 +442,22 @@
     "steps": [
       {
         "order": 1,
-        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "text": "تُسلق البطاطا وتُهرس هرساً خشناً بعد تصفيتها.",
         "durationMinutes": null
       },
       {
         "order": 2,
-        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "text": "يُمزج الزبادي مع الثوم والليمون وزيت الزيتون.",
         "durationMinutes": null
       },
       {
         "order": 3,
-        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "text": "يُضاف البقدونس والنعناع المفرومان إلى الصلصة.",
         "durationMinutes": null
       },
       {
         "order": 4,
-        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 5,
-        "text": "قدّمه بارداً.",
+        "text": "تُقلب الصلصة مع البطاطا وتُبرّد قبل التقديم.",
         "durationMinutes": null
       }
     ],
@@ -431,53 +466,68 @@
     "servings": null,
     "difficulty": null,
     "relatedSlugs": [],
-    "collection": "salads"
+    "collection": "salads",
+    "editorialNote": "مقادير مرنة حسب حجم الحصة والذوق؛ لا تمثل ادعاءً غذائياً أو وصفة علاجية."
   },
   {
     "id": 6,
-    "title": "كوكتيل التمر والمكسرات",
+    "title": "سلطة الفواكه بالتمر والمكسرات",
     "category": "traditional",
     "badge": "عصري",
-    "image": "https://via.placeholder.com/300x200",
+    "image": "images/recipes/salad.svg",
     "ingredients": [
       {
-        "name": "تمر",
+        "name": "تمر منزوع النوى",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 1
       },
       {
-        "name": "حليب كامل الدسم",
+        "name": "تفاح",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 2
       },
       {
-        "name": "موز",
+        "name": "برتقال",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 3
       },
       {
-        "name": "زبدة فول سوداني",
+        "name": "موز",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 4
       },
       {
-        "name": "عسل",
+        "name": "رمان",
         "quantity": null,
         "unit": null,
         "note": "",
         "order": 5
+      },
+      {
+        "name": "لوز أو جوز",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "عصير برتقال",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
       }
     ],
-    "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
-    "description": "مشروب عالي السعرات الحرارية لزيادة الوزن بطريقة صحية.",
+    "method": "1. تُغسل الفواكه وتُقطع إلى قطع متقاربة الحجم. 2. يُقطع التمر إلى شرائح صغيرة وتُكسر المكسرات. 3. تُمزج الفواكه والتمر في وعاء التقديم. 4. يُضاف عصير البرتقال وتُنثر المكسرات قبل التقديم مباشرة.",
+    "description": "سلطة فواكه موسمية يضاف إليها التمر والمكسرات، ويمكن تنويع الفاكهة بحسب الموسم.",
     "video": null,
     "author": "أخصائي تغذية",
     "authorLink": "https://instagram.com/dr.nutri",
@@ -486,27 +536,22 @@
     "steps": [
       {
         "order": 1,
-        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "text": "تُغسل الفواكه وتُقطع إلى قطع متقاربة الحجم.",
         "durationMinutes": null
       },
       {
         "order": 2,
-        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "text": "يُقطع التمر إلى شرائح صغيرة وتُكسر المكسرات.",
         "durationMinutes": null
       },
       {
         "order": 3,
-        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "text": "تُمزج الفواكه والتمر في وعاء التقديم.",
         "durationMinutes": null
       },
       {
         "order": 4,
-        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-        "durationMinutes": null
-      },
-      {
-        "order": 5,
-        "text": "قدّمه بارداً.",
+        "text": "يُضاف عصير البرتقال وتُنثر المكسرات قبل التقديم مباشرة.",
         "durationMinutes": null
       }
     ],
@@ -515,6 +560,7 @@
     "servings": null,
     "difficulty": null,
     "relatedSlugs": [],
-    "collection": "salads"
+    "collection": "salads",
+    "editorialNote": "مقادير مرنة حسب حجم الحصة والذوق؛ لا تمثل ادعاءً غذائياً أو وصفة علاجية."
   }
 ]
