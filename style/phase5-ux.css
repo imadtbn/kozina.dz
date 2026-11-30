@@ -18,3 +18,19 @@ button,a,input,select{touch-action:manipulation}:focus-visible{outline:3px solid
 @media(max-width:360px){.cards-grid{grid-template-columns:1fr}.card-image,.card-image img{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-action,.quick-discovery a,.card{transition:none}}
 @media print{body{background:#fff!important;color:#000!important;font-size:11pt}.navbar,.top-bar,.breadcrumb,.ad-slot,.share-box,.recipe-rating,.recipe-back,.site-footer,.video-container,.recipe-context{display:none!important}.sub-header{min-height:0;height:auto;padding:0;background:none!important;color:#000}.sub-header .page-title{margin:0;padding:0}.sub-header .page-title h1{font-size:20pt;color:#000}.recipe-page{width:100%;margin:0}.recipe-page .recipe{border:0;box-shadow:none}.recipe-layout{display:block;padding:1rem 0}.recipe-sidebar{border:0;padding:0}.recipe-method,.recipe-description{break-inside:avoid}.recipe-media img{max-height:260px;object-fit:contain}}
+
+/* Phase 6 — discovery, favorites and seasonal collections */
+.card-image{position:relative}
+.favorite-toggle{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(255,255,255,.96);color:#a34a34;font-size:1.45rem;line-height:1;box-shadow:0 3px 12px rgba(0,0,0,.14);cursor:pointer}
+.card-image>.favorite-toggle{position:absolute;inset-block-start:.65rem;inset-inline-start:.65rem;z-index:2}
+.favorite-toggle.is-favorite{background:#fff0ed;color:#c0392b;border-color:#f0c4bd}
+.favorite-toggle:focus-visible{outline:3px solid #267a54;outline-offset:3px}
+.recipe-card-title{display:block;color:var(--kz-ink);font-weight:800;font-size:1.1rem;line-height:1.5;text-decoration:none}
+.recipe-card-title:hover{color:var(--kz-orange-dark);text-decoration:underline;text-underline-offset:3px}
+.recipe-season-label{align-self:flex-start;max-width:100%;padding:.2rem .6rem;border-radius:999px;background:#eef5e9;color:#476b3e;font-size:.75rem;line-height:1.6}
+.recipe-favorite-toggle{margin:.35rem 0 .65rem}
+.collection-page{min-height:45vh}
+.collection-empty{max-width:700px;margin:2rem auto;padding:1.5rem;border:1px dashed var(--kz-line);border-radius:14px;background:#fffdf8;color:var(--kz-muted);text-align:center;line-height:1.9}
+.seasonal-section{background:linear-gradient(180deg,#fffaf1,rgba(255,250,241,0))}
+.seasonal-section .section-header h2 i{color:var(--kz-orange)}
+@media(max-width:600px){.favorite-toggle{width:40px;height:40px}.recipe-card-title{font-size:1rem}.recipe-favorite-toggle{margin:.25rem 0 .5rem}}
