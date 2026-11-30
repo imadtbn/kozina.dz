@@ -108,7 +108,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "modern-desserts"
   },
   {
     "id": 12,
@@ -210,7 +211,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "modern-desserts"
   },
   {
     "id": 13,
@@ -357,7 +359,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "modern-desserts"
   },
   {
     "id": 14,
@@ -469,7 +472,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "modern-desserts"
   },
   {
     "id": 15,
@@ -569,7 +573,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "modern-desserts"
   },
   {
     "id": 16,
@@ -699,6 +704,7 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "modern-desserts"
   }
 ]
