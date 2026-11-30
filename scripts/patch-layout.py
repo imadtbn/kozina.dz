@@ -177,7 +177,7 @@ def add_growth_navigation(text: str, path: Path) -> str:
         f'<li><a href="{favorites_href}" data-growth-favorites-link><i class="fas fa-heart" aria-hidden="true"></i> المفضلة</a></li>'
         f'<li><a href="{seasonal_href}" data-seasonal-link="all">وصفات الموسم</a></li>'
     )
-    return text[:nav.end()] + '\\n                ' + links + text[nav.end():]
+    return text[:nav.end()] + '\n                ' + links + text[nav.end():]
 
 
 def insert_before_footer(text: str, blocks: list[str]) -> str:
