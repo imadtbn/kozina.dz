@@ -285,3 +285,86 @@ header.hero .hero-actions {
     transform: none;
   }
 }
+
+
+/* Compact hero heights across the entire site */
+header.hero {
+  min-height: clamp(280px, 38vh, 390px);
+  padding: 88px 1rem 2rem;
+}
+
+.sub-header {
+  height: auto !important;
+  min-height: clamp(165px, 25vh, 225px);
+  padding: 78px 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sub-header .navbar {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.sub-header .page-title {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: .45rem 1rem;
+}
+
+.sub-header .page-title h1,
+.sub-header .page-title h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.4vw, 2.35rem);
+  line-height: 1.35;
+}
+
+.sub-header .page-title p {
+  max-width: 650px;
+  margin: .4rem auto 0;
+  font-size: clamp(.9rem, 1.5vw, 1.05rem);
+  line-height: 1.65;
+}
+
+@media (max-width: 699px) {
+  header.hero {
+    min-height: clamp(255px, 36vh, 325px);
+    padding: 78px .8rem 1.5rem;
+  }
+
+  header.hero > .hero-content {
+    padding: .65rem .35rem;
+  }
+
+  header.hero > .hero-content h2 {
+    font-size: clamp(1.5rem, 6.5vw, 1.9rem);
+    line-height: 1.35;
+  }
+
+  header.hero > .hero-content p {
+    font-size: .92rem;
+    line-height: 1.65;
+  }
+
+  .sub-header {
+    min-height: clamp(150px, 23vh, 190px);
+    padding: 72px .75rem .9rem;
+  }
+
+  .sub-header .page-title {
+    padding: .25rem .5rem;
+  }
+
+  .sub-header .page-title h1,
+  .sub-header .page-title h2 {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+    line-height: 1.35;
+  }
+
+  .sub-header .page-title p {
+    margin-top: .3rem;
+    font-size: .88rem;
+    line-height: 1.55;
+  }
+}
