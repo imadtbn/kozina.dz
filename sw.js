@@ -7,6 +7,7 @@ const APP_SHELL=[
  BASE_PATH+'javascript/site-tags.js',BASE_PATH+'javascript/analytics.js',BASE_PATH+'javascript/favorites.js',BASE_PATH+'javascript/collection-pages.js',BASE_PATH+'javascript/recipe-engagement.js',BASE_PATH+'style/phase5-ux.css',BASE_PATH+'manifest.json',
  BASE_PATH+'data/algerien.json',BASE_PATH+'data/diet.json',BASE_PATH+'data/modern-desserts.json',
  BASE_PATH+'data/salads.json',BASE_PATH+'data/traditional-desserts.json',
+ BASE_PATH+'pages/favorites.html',BASE_PATH+'pages/seasonal.html',
  BASE_PATH+'icons/icon-192.png',BASE_PATH+'icons/icon-512.png'
 ];
 self.addEventListener('install',event=>event.waitUntil(
