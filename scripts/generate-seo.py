@@ -46,9 +46,9 @@ def normalize_head(text,rel,recipe):
         r'<meta\b(?=[^>]*\bname\s*=\s*["\']robots["\'])[^>]*>',
         r'<link\b(?=[^>]*\brel\s*=\s*["\']canonical["\'])[^>]*>',
     ]: head=re.sub(pattern,'',head,flags=re.I)
-    tags=f'''
+    robots_value='noindex, follow' if rel=='pages/favorites.html' else 'index, follow'\n    tags=f'''
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{robots_value}">
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:type" content="{typ}">
 <meta property="og:locale" content="ar_DZ">
