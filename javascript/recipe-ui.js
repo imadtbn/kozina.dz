@@ -39,6 +39,7 @@
     image.alt = alt || 'صورة وصفة';
     image.loading = 'lazy';
     image.decoding = 'async';
+    image.fetchPriority = 'low';
     image.width = 640;
     image.height = 420;
     image.addEventListener('error', function () {
