@@ -127,7 +127,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "algerien"
   },
   {
     "id": 2,
@@ -264,7 +265,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "algerien"
   },
   {
     "id": 3,
@@ -403,6 +405,7 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "algerien"
   }
 ]
