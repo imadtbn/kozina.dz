@@ -4,7 +4,7 @@ const ROOT=process.cwd(),fail=[];
 const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const exists=f=>fs.existsSync(path.join(ROOT,f));
 function walk(dir){return fs.readdirSync(path.join(ROOT,dir),{withFileTypes:true}).flatMap(e=>{const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
-const htmlFiles=['index.html',...fs.readdirSync(ROOT).filter(f=>f.endsWith('.html')&&f!=='index.html'),...walk('pages'),...walk('recipes')].filter((f,i,a)=>f.endsWith('.html')&&a.indexOf(f)===i&&!/^google[0-9a-f]+\\.html$/i.test(f)&&f!=='recipes/recipe.html');
+const htmlFiles=['index.html',...fs.readdirSync(ROOT).filter(f=>f.endsWith('.html')&&f!=='index.html'),...walk('pages'),...walk('recipes')].filter((f,i,a)=>f.endsWith('.html')&&a.indexOf(f)===i&&!/^google[0-9a-f]+\.html$/i.test(f)&&f!=='recipes/recipe.html');
 const dataFiles=walk('data').filter(f=>f.endsWith('.json'));
 const slugs=new Set();let count=0,checked=0;
 for(const file of dataFiles){
