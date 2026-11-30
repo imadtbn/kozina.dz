@@ -32,7 +32,9 @@
   function createImage(src, alt, className) {
     const image = makeElement('img', className);
     const inPages = window.location.pathname.includes('/pages/');
-    const imagePath = /^(?:https?:)?\\/\\//i.test(String(src || '')) ? src : (inPages ? '../' : '') + String(src || '').replace(/^\\.\\//, '');
+    const source = String(src || '');
+    const isAbsolute = source.startsWith('http://') || source.startsWith('https://') || source.startsWith('//');
+    const imagePath = isAbsolute ? source : (inPages ? '../' : '') + (source.startsWith('./') ? source.slice(2) : source);
     image.src = safeUrl(imagePath, ['http:', 'https:']) || (inPages ? '../images/couscous.jpg' : 'images/couscous.jpg');
     image.alt = alt || 'صورة وصفة';
     image.loading = 'lazy';
