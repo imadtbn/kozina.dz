@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add recipes/*.html
+          git add index.html pages/*.html recipes/*.html sitemap.xml sitemap.html
           if ! git diff --cached --quiet; then
             git commit -m "Generate updated static recipe pages"
             git push origin "HEAD:${BRANCH_NAME}"

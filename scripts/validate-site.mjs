@@ -4,7 +4,7 @@ const ROOT=process.cwd(),fail=[];
 const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const exists=f=>fs.existsSync(path.join(ROOT,f));
 function walk(dir){return fs.readdirSync(path.join(ROOT,dir),{withFileTypes:true}).flatMap(e=>{const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
-const htmlFiles=['index.html',...walk('pages'),...walk('recipes')].filter(f=>f.endsWith('.html'));
+const htmlFiles=['index.html',...fs.readdirSync(ROOT).filter(f=>f.endsWith('.html')&&f!=='index.html'),...walk('pages'),...walk('recipes')].filter((f,i,a)=>f.endsWith('.html')&&a.indexOf(f)===i);
 const dataFiles=walk('data').filter(f=>f.endsWith('.json'));
 const slugs=new Set();let count=0,checked=0;
 for(const file of dataFiles){
@@ -59,5 +59,31 @@ for(const m of html.matchAll(/<ins\b[^>]*class=["'][^"']*adsbygoogle[^"']*["'][^
 if(!read('javascript/site-tags.js').includes('stableWidth'))fail.push('AdSense loader has no stable-width guard');
 if(!read('sw.js').includes("req.mode==='navigate'"))fail.push('Service worker does not distinguish navigations and assets');
 if(!read('sw.js').includes('CACHE_PREFIX'))fail.push('Service worker cache cleanup is not scoped to this app');
+
+const ogChecks=[
+ ['og:title',/<meta\b(?=[^>]*property=["']og:title["'])[^>]*>/gi],
+ ['og:description',/<meta\b(?=[^>]*property=["']og:description["'])[^>]*>/gi],
+ ['og:type',/<meta\b(?=[^>]*property=["']og:type["'])[^>]*>/gi],
+ ['og:url',/<meta\b(?=[^>]*property=["']og:url["'])[^>]*>/gi],
+ ['og:image',/<meta\b(?=[^>]*property=["']og:image["'])[^>]*>/gi]
+];
+for(const page of htmlFiles){
+ const h=read(page);
+ for(const [key,pattern] of ogChecks){const n=[...h.matchAll(pattern)].length;if(n!==1)fail.push(page+': expected one '+key+', found '+n);}
+ if(page!=='index.html'){
+  const blocks=[...h.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  let hasBreadcrumb=false;
+  for(const block of blocks){try{const data=JSON.parse(block[1]);if(data['@type']==='BreadcrumbList')hasBreadcrumb=true;}catch(e){fail.push(page+': invalid JSON-LD: '+e.message);}}
+  if(!hasBreadcrumb)fail.push(page+': BreadcrumbList missing');
+ }
+ const imageTag=h.match(/<meta\b(?=[^>]*property=["']og:image["'])[^>]*>/i);
+ if(imageTag){const src=imageTag[0].match(/\bcontent=["']([^"']+)["']/i)?.[1]||'';if(!/^https:\/\//i.test(src))fail.push(page+': og:image must be an absolute HTTPS URL');}
+}
+if(!exists('sitemap.html'))fail.push('HTML sitemap missing');
+for(const category of ['algerien','salads','diet','traditional-desserts','modern-desserts']){
+ const page='pages/'+category+'.html';
+ if(exists(page)&&!read(page).includes('class="seo-recipe-directory"'))fail.push(page+': crawlable recipe directory missing');
+}
+
 if(fail.length){console.error('Validation failed ('+fail.length+'):\n- '+fail.join('\n- '));process.exit(1);}
 console.log('Validation passed: '+count+' recipes, '+slugs.size+' unique slugs, '+htmlFiles.length+' HTML pages, '+checked+' local references and '+urls.length+' sitemap URLs.');

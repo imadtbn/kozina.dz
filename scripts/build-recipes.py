@@ -19,6 +19,12 @@ def image_url(value: str) -> str:
     return value if value.startswith(('http://', 'https://')) else f'../{value.lstrip("./")}'
 
 
+def absolute_image_url(value: str) -> str:
+    if value.startswith(('http://', 'https://')):
+        return value
+    return f'https://imadtbn.github.io/kozina.dz/{value.lstrip("./")}'
+
+
 def steps(recipe: dict) -> list[str]:
     values = recipe.get('steps') or []
     if values:
@@ -87,16 +93,21 @@ def schema(recipe: dict) -> str:
         '@context': 'https://schema.org',
         '@type': 'Recipe',
         'name': recipe['title'],
-        'image': [image_url(recipe['image'])],
-        'author': {'@type': 'Person', 'name': recipe.get('author') or 'كوزينة DZ'},
+        'image': [absolute_image_url(recipe['image'])],
+        'author': {'@type': 'Organization', 'name': 'كوزينة DZ', 'url': 'https://imadtbn.github.io/kozina.dz/'},
+        'mainEntityOfPage': f'https://imadtbn.github.io/kozina.dz/recipes/{recipe["slug"]}.html',
         'datePublished': recipe.get('date'),
         'description': recipe.get('description'),
         'recipeCategory': recipe.get('category'),
+        'recipeCuisine': 'Algerian',
         'recipeIngredient': recipe.get('ingredients', []),
         'recipeInstructions': [
             {'@type': 'HowToStep', 'text': item} for item in steps(recipe) if item
         ],
     }
+    keywords = [value for value in [recipe.get('badge'), recipe.get('region'), recipe.get('occasion'), recipe.get('season')] if value]
+    if keywords:
+        data['keywords'] = ', '.join(keywords)
     if recipe.get('sources'):
         data['isBasedOn'] = [source.get('url') for source in recipe['sources'] if source.get('url')]
     if recipe.get('video'):
@@ -108,6 +119,7 @@ def render(recipe: dict) -> str:
     title = esc(recipe['title'])
     description = esc(recipe.get('description'))
     image = esc(image_url(recipe['image']))
+    social_image = esc(absolute_image_url(recipe['image']))
     canonical = f'https://imadtbn.github.io/kozina.dz/recipes/{esc(recipe["slug"])}.html'
     ingredients = ''.join(f'<li>{esc(item)}</li>' for item in recipe.get('ingredients', []))
     method = ''.join(f'<li>{esc(item)}</li>' for item in steps(recipe) if item)
@@ -131,12 +143,12 @@ def render(recipe: dict) -> str:
   <meta property="og:locale" content="ar_DZ">
   <meta property="og:title" content="{title} | كوزينة DZ">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{image}">
+  <meta property="og:image" content="{social_image}">
   <meta property="og:url" content="{canonical}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title} | كوزينة DZ">
   <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{image}">
+  <meta name="twitter:image" content="{social_image}">
   <link rel="icon" href="../icons/logo kozina.webp" type="image/webp">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
