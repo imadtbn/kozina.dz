@@ -254,10 +254,16 @@ def add_recipe_engagement(text: str, path: Path) -> str:
         if recipe_header:
             button = f'<button type="button" class="favorite-toggle recipe-favorite-toggle" data-favorite data-recipe-slug="{slug}" data-recipe-title="الوصفة" aria-pressed="false" aria-label="أضف الوصفة إلى المفضلة">♡</button>'
             text = text[:recipe_header.end()] + button + text[recipe_header.end():]
+    if 'data-share="x"' not in text or 'data-share="pinterest"' not in text:
+        text = text.replace(
+            '<button type="button" data-share="copy">نسخ الرابط</button>',
+            '<button type="button" data-share="copy">نسخ الرابط</button><button type="button" data-share="x">X</button><button type="button" data-share="pinterest">Pinterest</button>',
+            1,
+        )
     if 'data-share="print"' not in text:
         text = text.replace(
             '<button type="button" data-share="copy">نسخ الرابط</button>',
-            '<button type="button" data-share="copy">نسخ الرابط</button><button type="button" data-share="x">X</button><button type="button" data-share="pinterest">Pinterest</button><button type="button" data-share="print"><i class="fas fa-print" aria-hidden="true"></i> طباعة الوصفة</button>',
+            '<button type="button" data-share="copy">نسخ الرابط</button><button type="button" data-share="print"><i class="fas fa-print" aria-hidden="true"></i> طباعة الوصفة</button>',
             1,
         )
     return text
