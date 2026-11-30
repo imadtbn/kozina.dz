@@ -360,6 +360,25 @@ recipes = []
 for path in sorted(DATA_DIR.glob('*.json')):
     recipes.extend(json.loads(path.read_text(encoding='utf-8')))
 
+
+for recipe in recipes:
+    explicit = recipe.get('relatedSlugs') or []
+    matches = [item for item in recipes if item['slug'] in explicit and item['slug'] != recipe['slug']]
+    if not matches:
+        source_names = {ingredient_name(item) for item in recipe.get('ingredients', []) if ingredient_name(item)}
+        candidates = []
+        for item in recipes:
+            if item['slug'] == recipe['slug']:
+                continue
+            same_category = item.get('category') == recipe.get('category')
+            target_names = {ingredient_name(value) for value in item.get('ingredients', []) if ingredient_name(value)}
+            overlap = len(source_names & target_names)
+            if same_category or overlap:
+                candidates.append((overlap + (2 if same_category else 0), item))
+        matches = [item for _, item in sorted(candidates, key=lambda pair: pair[0], reverse=True)[:3]]
+    recipe['_relatedRecipes'] = matches[:3]
+
+
 for recipe in recipes:
     (OUT_DIR / f"{recipe['slug']}.html").write_text(render(recipe), encoding='utf-8')
 
