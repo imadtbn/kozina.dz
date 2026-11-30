@@ -87,3 +87,18 @@ justify-content:center;
   .recipe-filter-select { width: 100%; justify-content: space-between; }
   .recipe-filter-select select { flex: 1; }
 }
+
+
+/* SEO navigation, breadcrumbs and crawlable recipe directories */
+.breadcrumb{max-width:1200px;margin:.75rem auto;padding:.45rem clamp(1rem,4vw,2rem);font-size:.9rem;color:#78634c}
+.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:0}
+.breadcrumb li+li::before{content:"/";margin-inline-end:.45rem;color:#b69b7b}
+.breadcrumb a{color:#9b551d;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.seo-recipe-directory{margin:2rem auto;padding:1.25rem;max-width:1200px;border:1px solid #ead7bf;border-radius:14px;background:#fffdf9}
+.seo-recipe-directory h2{margin:0 0 1rem;color:#a64b13;font-size:1.2rem}
+.seo-recipe-directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem;list-style:none;padding:0;margin:0}
+.seo-recipe-directory-list a{display:block;padding:.55rem .7rem;border-radius:8px;background:#fff6e9;color:#65421f;text-decoration:none}
+.seo-recipe-directory-list a:hover{text-decoration:underline;background:#f9ecd9}
+.footer-sitemap{margin:.75rem 0;text-align:center}
+.footer-sitemap a{color:inherit;text-decoration:underline;text-underline-offset:3px}
