@@ -252,7 +252,6 @@ def add_recipe_engagement(text: str, path: Path) -> str:
                 '<p class="rating-feedback" aria-live="polite">لم تقيّم هذه الوصفة بعد.</p></section>'
             )
             text = text[:ingredients.end()] + '\n          ' + panel + text[ingredients.end():]
-    text = re.sub(r'(<img\\b(?=[^>]*class="[^"]*"))', r'\\1', text, count=0) if False else text
     text = re.sub(r'(<figure class="recipe-media">\\s*<img\\b)(?![^>]*fetchpriority=)', r'\\1 fetchpriority="high" decoding="async"', text, count=1, flags=re.IGNORECASE)
     if 'data-favorite' not in text:
         recipe_header = re.search(r'<header class="recipe-header">', text, flags=re.IGNORECASE)
