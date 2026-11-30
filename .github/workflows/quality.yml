@@ -50,5 +50,7 @@ jobs:
         run: npm run validate
       - name: Check local links and assets
         run: npm run test:links
+      - name: Check JavaScript syntax
+        run: npm run test:js-syntax
       - name: Validate growth features and tracking privacy
         run: npm run test:growth
