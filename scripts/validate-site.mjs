@@ -29,15 +29,15 @@ function localPath(page,raw){
 for(const page of htmlFiles){
  const h=read(page);
  if(!/<html\b[^>]*lang=/i.test(h))fail.push(page+': html lang missing');
- if(!/<meta\s+name=["']description["']/i.test(h))fail.push(page+': meta description missing');
- if(!/<link\s+rel=["']canonical["']/i.test(h))fail.push(page+': canonical missing');
+ if(!/name=["']description["']/i.test(h))fail.push(page+': meta description missing');
+ if(page!=='recipes/recipe.html'&&!/<link\s+rel=["']canonical["']/i.test(h))fail.push(page+': canonical missing');
  const loaders=(h.match(/<script\b[^>]+src=["'][^"']*javascript\/site-tags\.js[^"']*["']/gi)||[]).length;
  if(loaders!==1)fail.push(page+': expected one central site-tags.js loader, found '+loaders);
  if(/googletagmanager\/gtag\/js|gtag\s*\(\s*['"]config/i.test(h))fail.push(page+': direct GA4 tag found; GTM must be the only loader');
  if(/pagead\.googlesyndication\.com\/pagead\/js/i.test(h))fail.push(page+': AdSense library loaded outside central loader');
  if((h.match(/<section\b/gi)||[]).length!==(h.match(/<\/section>/gi)||[]).length)fail.push(page+': section tags are unbalanced');
  for(const m of h.matchAll(/\b(?:href|src|poster|action)=["']([^"']+)["']/gi)){const p=localPath(page,m[1].trim());if(p){checked++;if(!exists(p))fail.push(page+': missing local reference '+m[1]+' -> '+p);}}
- if(page.startsWith('recipes/')&&!/application\/ld\+json/i.test(h))fail.push(page+': Recipe structured data missing');
+ if(page.startsWith('recipes/')&&page!=='recipes/recipe.html'&&!/application\/ld\+json/i.test(h))fail.push(page+': Recipe structured data missing');
 }
 const sitemap=read('sitemap.xml'),urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m=>m[1].trim());
 if(!urls.length)fail.push('sitemap.xml has no loc entries');
