@@ -90,6 +90,7 @@
     favorite.type = 'button';
     favorite.dataset.favorite = '';
     favorite.dataset.recipeSlug = recipe.slug || '';
+    favorite.dataset.recipeTitle = recipe.title || '';
     favorite.setAttribute('aria-pressed', String(!!(window.KozinaFavorites && window.KozinaFavorites.has(recipe.slug))));
     favorite.setAttribute('aria-label', 'أضف ' + recipe.title + ' إلى المفضلة');
     imageBox.appendChild(favorite);
