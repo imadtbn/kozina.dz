@@ -4,7 +4,7 @@
     "title": "بقلاوة جزائرية",
     "category": "traditional",
     "badge": "تقليدية",
-    "image": "https://via.placeholder.com/300x200",
+    "image": "images/recipes/dessert.svg",
     "ingredients": [
       {
         "name": "لوز مطحون",
@@ -100,7 +100,7 @@
     "title": "قلب اللوز",
     "category": "traditional",
     "badge": "تقليدية",
-    "image": "https://via.placeholder.com/300x200",
+    "image": "images/recipes/dessert.svg",
     "ingredients": [
       {
         "name": "لوز مطحون",
@@ -201,7 +201,7 @@
     "title": "مقروط اللوز",
     "category": "traditional",
     "badge": "تقليدية",
-    "image": "https://via.placeholder.com/300x200",
+    "image": "images/recipes/dessert.svg",
     "ingredients": [
       {
         "name": "سميد ناعم",
@@ -316,7 +316,7 @@
     "title": "بريوات باللوز",
     "category": "traditional",
     "badge": "تقليدية",
-    "image": "https://via.placeholder.com/300x200",
+    "image": "images/recipes/dessert.svg",
     "ingredients": [
       {
         "name": "ورق بسطيلة",
@@ -414,7 +414,7 @@
     "title": "غريبية باللوز",
     "category": "traditional",
     "badge": "تقليدية",
-    "image": "https://via.placeholder.com/300x200",
+    "image": "images/recipes/dessert.svg",
     "ingredients": [
       {
         "name": "لوز مطحون",

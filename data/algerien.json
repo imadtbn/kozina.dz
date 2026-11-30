@@ -407,5 +407,1043 @@
     "difficulty": null,
     "relatedSlugs": [],
     "collection": "algerien"
+  },
+  {
+    "id": 4,
+    "slug": "rechta-algeroise",
+    "title": "الرشتة الجزائرية",
+    "category": "traditional",
+    "badge": "من المطبخ الجزائري",
+    "image": "images/recipes/algerian-dish.svg",
+    "ingredients": [
+      {
+        "name": "رشتة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "دجاج",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "حمص منقوع",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "لفت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "قرفة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "زيت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      }
+    ],
+    "method": "1. يُطهى الدجاج مع البصل والبهارات في قدر لتحضير المرق. 2. يُضاف الحمص واللفت ويُترك المرق حتى تنضج المكونات. 3. تُفكك الرشتة وتُدهن بقليل من الزيت ثم تُطهى على البخار حتى تلين. 4. تُسقى الرشتة بقليل من المرق وتُعاد إلى البخار عند الحاجة. 5. تُقدم مع الدجاج والحمص واللفت والمرق.",
+    "description": "معكرونة رقيقة تقدم مع مرق أبيض بالدجاج والحمص واللفت، وتختلف تفاصيلها من بيت إلى آخر.",
+    "video": null,
+    "author": "تحرير كوزينة DZ",
+    "authorLink": null,
+    "date": "2026-11-30",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُطهى الدجاج مع البصل والبهارات في قدر لتحضير المرق.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُضاف الحمص واللفت ويُترك المرق حتى تنضج المكونات.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "تُفكك الرشتة وتُدهن بقليل من الزيت ثم تُطهى على البخار حتى تلين.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تُسقى الرشتة بقليل من المرق وتُعاد إلى البخار عند الحاجة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "تُقدم مع الدجاج والحمص واللفت والمرق.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "algerien",
+    "region": "الجزائر العاصمة والوسط",
+    "occasion": "وجبة الجمعة واللقاءات العائلية",
+    "season": "طوال العام",
+    "editorialNote": "صيغة منزلية تحريرية مبسطة؛ تختلف المقادير والتفاصيل بين العائلات والمناطق. لم تُنسب هذه الصيغة إلى مصدر واحد ولم تُختبر ميدانياً.",
+    "sources": [
+      {
+        "name": "بوابة السياحة الجزائرية – المطبخ الجزائري",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-cuisine",
+        "note": "مرجع عام للتنوع الجهوي وتقاليد الأطباق الجزائرية."
+      },
+      {
+        "name": "بوابة السياحة الجزائرية – الحرف والمطبخ",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-crafts-and-cuisine",
+        "note": "توضح اختلاف أسماء الأطباق وصيغها بين المدن والعائلات."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "tlitli-constantinois",
+    "title": "التليتلي القسنطيني",
+    "category": "traditional",
+    "badge": "من المطبخ الجزائري",
+    "image": "images/recipes/algerian-dish.svg",
+    "ingredients": [
+      {
+        "name": "تليتلي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "دجاج",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "حمص",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "قرفة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "زيت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 10
+      }
+    ],
+    "method": "1. يُحضّر مرق الدجاج بالبصل والطماطم والحمص والتوابل. 2. تُفرك حبات التليتلي بقليل من الزيت وتُطهى على البخار مع التقليب. 3. تُرش الحبات بالماء المملح تدريجياً ثم تعاد إلى البخار حتى تلين. 4. تُخلط الحبات بقليل من المرق وتترك لتتشرب النكهة. 5. تُقدم مع الدجاج والحمص والمرق الساخن.",
+    "description": "حبات عجين صغيرة تُطهى على البخار ثم تقدم مع مرق الدجاج والحمص، وتتنوع التوابل حسب العائلة.",
+    "video": null,
+    "author": "تحرير كوزينة DZ",
+    "authorLink": null,
+    "date": "2026-11-30",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُحضّر مرق الدجاج بالبصل والطماطم والحمص والتوابل.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "تُفرك حبات التليتلي بقليل من الزيت وتُطهى على البخار مع التقليب.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "تُرش الحبات بالماء المملح تدريجياً ثم تعاد إلى البخار حتى تلين.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تُخلط الحبات بقليل من المرق وتترك لتتشرب النكهة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "تُقدم مع الدجاج والحمص والمرق الساخن.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "algerien",
+    "region": "قسنطينة والشرق الجزائري",
+    "occasion": "الوجبات العائلية والمناسبات",
+    "season": "طوال العام",
+    "editorialNote": "صيغة منزلية تحريرية مبسطة؛ تختلف المقادير والتفاصيل بين العائلات والمناطق. لم تُنسب هذه الصيغة إلى مصدر واحد ولم تُختبر ميدانياً.",
+    "sources": [
+      {
+        "name": "بوابة السياحة الجزائرية – المطبخ الجزائري",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-cuisine",
+        "note": "مرجع عام للتنوع الجهوي وتقاليد الأطباق الجزائرية."
+      },
+      {
+        "name": "بوابة السياحة الجزائرية – الحرف والمطبخ",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-crafts-and-cuisine",
+        "note": "توضح اختلاف أسماء الأطباق وصيغها بين المدن والعائلات."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "trida-constantinois",
+    "title": "التريدة القسنطينية",
+    "category": "traditional",
+    "badge": "من المطبخ الجزائري",
+    "image": "images/recipes/algerian-dish.svg",
+    "ingredients": [
+      {
+        "name": "رقائق التريدة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "دجاج",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "حمص",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "لفت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "قرفة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "زيت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      }
+    ],
+    "method": "1. يُطهى الدجاج مع البصل والحمص واللفت والتوابل لتحضير المرق. 2. تُفكك رقائق التريدة وتُدهن بكمية قليلة من الزيت. 3. تُطهى التريدة على البخار ثم تُرش بقليل من الماء وتُعاد إلى الكسكاس. 4. تُسقى تدريجياً بالمرق حتى تصبح طرية دون أن تتعجن. 5. تُقدم مع الدجاج والحمص واللفت.",
+    "description": "رقائق عجين رقيقة مقطعة إلى مربعات صغيرة، تطهى بالبخار وتقدم مع مرق الدجاج والحمص.",
+    "video": null,
+    "author": "تحرير كوزينة DZ",
+    "authorLink": null,
+    "date": "2026-11-30",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُطهى الدجاج مع البصل والحمص واللفت والتوابل لتحضير المرق.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "تُفكك رقائق التريدة وتُدهن بكمية قليلة من الزيت.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "تُطهى التريدة على البخار ثم تُرش بقليل من الماء وتُعاد إلى الكسكاس.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تُسقى تدريجياً بالمرق حتى تصبح طرية دون أن تتعجن.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "تُقدم مع الدجاج والحمص واللفت.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "algerien",
+    "region": "قسنطينة والشرق الجزائري",
+    "occasion": "الولائم واللقاءات العائلية",
+    "season": "طوال العام",
+    "editorialNote": "صيغة منزلية تحريرية مبسطة؛ تختلف المقادير والتفاصيل بين العائلات والمناطق. لم تُنسب هذه الصيغة إلى مصدر واحد ولم تُختبر ميدانياً.",
+    "sources": [
+      {
+        "name": "بوابة السياحة الجزائرية – المطبخ الجزائري",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-cuisine",
+        "note": "مرجع عام للتنوع الجهوي وتقاليد الأطباق الجزائرية."
+      },
+      {
+        "name": "بوابة السياحة الجزائرية – الحرف والمطبخ",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-crafts-and-cuisine",
+        "note": "توضح اختلاف أسماء الأطباق وصيغها بين المدن والعائلات."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "mtewem-algerois",
+    "title": "المثوم الجزائري",
+    "category": "traditional",
+    "badge": "من المطبخ الجزائري",
+    "image": "images/recipes/algerian-dish.svg",
+    "ingredients": [
+      {
+        "name": "لحم مفروم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "ثوم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "حمص",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "لوز",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "قرفة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "زيت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      }
+    ],
+    "method": "1. يُخلط اللحم المفروم مع الثوم والملح والفلفل ويشكل كرات صغيرة. 2. يُطهى البصل والثوم في قدر مع التوابل ثم يضاف الماء والحمص. 3. تُضاف كرات اللحم إلى الصلصة وتُطهى على نار هادئة حتى تنضج. 4. يُضاف اللوز في نهاية الطهي ويُضبط قوام الصلصة. 5. يُقدم ساخناً مع الخبز أو طبق جانبي.",
+    "description": "كرات لحم متبلة بالثوم تقدم في صلصة بيضاء مع الحمص، وتضاف اللوزات في بعض الصيغ المنزلية.",
+    "video": null,
+    "author": "تحرير كوزينة DZ",
+    "authorLink": null,
+    "date": "2026-11-30",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُخلط اللحم المفروم مع الثوم والملح والفلفل ويشكل كرات صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُطهى البصل والثوم في قدر مع التوابل ثم يضاف الماء والحمص.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "تُضاف كرات اللحم إلى الصلصة وتُطهى على نار هادئة حتى تنضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "يُضاف اللوز في نهاية الطهي ويُضبط قوام الصلصة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "يُقدم ساخناً مع الخبز أو طبق جانبي.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "algerien",
+    "region": "الجزائر العاصمة والوسط",
+    "occasion": "المناسبات والولائم",
+    "season": "طوال العام",
+    "editorialNote": "صيغة منزلية تحريرية مبسطة؛ تختلف المقادير والتفاصيل بين العائلات والمناطق. لم تُنسب هذه الصيغة إلى مصدر واحد ولم تُختبر ميدانياً.",
+    "sources": [
+      {
+        "name": "بوابة السياحة الجزائرية – المطبخ الجزائري",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-cuisine",
+        "note": "مرجع عام للتنوع الجهوي وتقاليد الأطباق الجزائرية."
+      },
+      {
+        "name": "بوابة السياحة الجزائرية – الحرف والمطبخ",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-crafts-and-cuisine",
+        "note": "توضح اختلاف أسماء الأطباق وصيغها بين المدن والعائلات."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "dobara-biskria",
+    "title": "الدوبارة البسكرية",
+    "category": "traditional",
+    "badge": "من المطبخ الجزائري",
+    "image": "images/recipes/algerian-dish.svg",
+    "ingredients": [
+      {
+        "name": "حمص مطهو",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "فول مطهو",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "ثوم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "كمون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "هريسة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      }
+    ],
+    "method": "1. يُسخن الحمص والفول مع قليل من ماء الطهي. 2. يُهرس الثوم مع الكمون والملح والهريسة. 3. يُضاف خليط الثوم إلى القدر ويُترك دقائق حتى تتداخل النكهات. 4. يُضبط القوام بالماء الساخن ويضاف عصير الليمون. 5. تُقدم ساخنة مع زيت الزيتون والكمون حسب الرغبة.",
+    "description": "طبق حار من الحمص والفول يقدم ساخناً مع الكمون والثوم والهريسة وزيت الزيتون، ويشتهر في بسكرة والجنوب الشرقي.",
+    "video": null,
+    "author": "تحرير كوزينة DZ",
+    "authorLink": null,
+    "date": "2026-11-30",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُسخن الحمص والفول مع قليل من ماء الطهي.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُهرس الثوم مع الكمون والملح والهريسة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "يُضاف خليط الثوم إلى القدر ويُترك دقائق حتى تتداخل النكهات.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "يُضبط القوام بالماء الساخن ويضاف عصير الليمون.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "تُقدم ساخنة مع زيت الزيتون والكمون حسب الرغبة.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "algerien",
+    "region": "بسكرة والجنوب الشرقي",
+    "occasion": "وجبة شعبية مشبعة",
+    "season": "الخريف والشتاء وطوال العام",
+    "editorialNote": "صيغة منزلية تحريرية مبسطة؛ تختلف المقادير والتفاصيل بين العائلات والمناطق. لم تُنسب هذه الصيغة إلى مصدر واحد ولم تُختبر ميدانياً.",
+    "sources": [
+      {
+        "name": "بوابة السياحة الجزائرية – المطبخ الجزائري",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-cuisine",
+        "note": "مرجع عام للتنوع الجهوي وتقاليد الأطباق الجزائرية."
+      },
+      {
+        "name": "بوابة السياحة الجزائرية – الحرف والمطبخ",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-crafts-and-cuisine",
+        "note": "توضح اختلاف أسماء الأطباق وصيغها بين المدن والعائلات."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "lham-lahlou-algerien",
+    "title": "اللحم الحلو الجزائري",
+    "category": "traditional",
+    "badge": "من المطبخ الجزائري",
+    "image": "images/recipes/algerian-dish.svg",
+    "ingredients": [
+      {
+        "name": "لحم غنم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "برقوق مجفف",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "مشمش مجفف",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "زبيب",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "لوز",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "سكر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "قرفة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "ماء زهر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "زبدة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      },
+      {
+        "name": "ماء",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 10
+      }
+    ],
+    "method": "1. يُطهى اللحم مع الزبدة والقرفة والماء حتى يقترب من النضج. 2. يضاف البرقوق والمشمش ويترك الطاجين على نار هادئة. 3. يضاف السكر والزبيب حتى تتكاثف الصلصة. 4. تضاف قطرات من ماء الزهر في نهاية الطهي. 5. يُزين باللوز ويقدم دافئاً.",
+    "description": "طاجين حلو يجمع اللحم مع البرقوق والمشمش والزبيب ولمسة من ماء الزهر، ويظهر في موائد الأعياد والمناسبات.",
+    "video": null,
+    "author": "تحرير كوزينة DZ",
+    "authorLink": null,
+    "date": "2026-11-30",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُطهى اللحم مع الزبدة والقرفة والماء حتى يقترب من النضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يضاف البرقوق والمشمش ويترك الطاجين على نار هادئة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "يضاف السكر والزبيب حتى تتكاثف الصلصة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تضاف قطرات من ماء الزهر في نهاية الطهي.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "يُزين باللوز ويقدم دافئاً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "algerien",
+    "region": "الجزائر العاصمة والوسط",
+    "occasion": "عيد الفطر والولائم",
+    "season": "المناسبات",
+    "editorialNote": "صيغة منزلية تحريرية مبسطة؛ تختلف المقادير والتفاصيل بين العائلات والمناطق. لم تُنسب هذه الصيغة إلى مصدر واحد ولم تُختبر ميدانياً.",
+    "sources": [
+      {
+        "name": "بوابة السياحة الجزائرية – المطبخ الجزائري",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-cuisine",
+        "note": "مرجع عام للتنوع الجهوي وتقاليد الأطباق الجزائرية."
+      },
+      {
+        "name": "بوابة السياحة الجزائرية – الحرف والمطبخ",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-crafts-and-cuisine",
+        "note": "توضح اختلاف أسماء الأطباق وصيغها بين المدن والعائلات."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "chorba-frik-ramadan",
+    "title": "شوربة الفريك الرمضانية",
+    "category": "traditional",
+    "badge": "من المطبخ الجزائري",
+    "image": "images/recipes/algerian-dish.svg",
+    "ingredients": [
+      {
+        "name": "فريك مغسول",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "لحم أو دجاج",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "حمص منقوع",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "كرفس",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "كزبرة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "نعناع",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      },
+      {
+        "name": "قرفة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 10
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 11
+      }
+    ],
+    "method": "1. يُشوح البصل مع اللحم والكرفس والتوابل في قدر. 2. تضاف الطماطم والحمص والماء ويترك المرق حتى يقترب اللحم من النضج. 3. يضاف الفريك تدريجياً مع التحريك. 4. تُترك الشوربة على نار هادئة حتى ينضج الفريك ويتماسك القوام. 5. تضاف الكزبرة والنعناع في النهاية وتقدم ساخنة.",
+    "description": "شوربة جزائرية بالفريك والطماطم والحمص والأعشاب، تحضر كثيراً في رمضان وتتنوع بين المدن والعائلات.",
+    "video": null,
+    "author": "تحرير كوزينة DZ",
+    "authorLink": null,
+    "date": "2026-11-30",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُشوح البصل مع اللحم والكرفس والتوابل في قدر.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "تضاف الطماطم والحمص والماء ويترك المرق حتى يقترب اللحم من النضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "يضاف الفريك تدريجياً مع التحريك.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تُترك الشوربة على نار هادئة حتى ينضج الفريك ويتماسك القوام.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "تضاف الكزبرة والنعناع في النهاية وتقدم ساخنة.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "algerien",
+    "region": "منتشرة في مختلف مناطق الجزائر",
+    "occasion": "رمضان والإفطار",
+    "season": "رمضان والخريف والشتاء",
+    "editorialNote": "صيغة منزلية تحريرية مبسطة؛ تختلف المقادير والتفاصيل بين العائلات والمناطق. لم تُنسب هذه الصيغة إلى مصدر واحد ولم تُختبر ميدانياً.",
+    "sources": [
+      {
+        "name": "بوابة السياحة الجزائرية – المطبخ الجزائري",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-cuisine",
+        "note": "مرجع عام للتنوع الجهوي وتقاليد الأطباق الجزائرية."
+      },
+      {
+        "name": "بوابة السياحة الجزائرية – الحرف والمطبخ",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-crafts-and-cuisine",
+        "note": "توضح اختلاف أسماء الأطباق وصيغها بين المدن والعائلات."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "zlabia-ramadan",
+    "title": "الزلابية الجزائرية",
+    "category": "traditional",
+    "badge": "من المطبخ الجزائري",
+    "image": "images/recipes/algerian-dish.svg",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "نشا",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "خميرة خبز",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "ماء",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "سكر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "ماء زهر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      }
+    ],
+    "method": "1. يُمزج الدقيق والنشا والخميرة والماء حتى يتكون خليط لين قابل للسكب. 2. يُترك الخليط ليتخمر ويظهر على سطحه بعض الفقاعات. 3. يُحضّر القطر بغلي السكر والماء والليمون ثم يضاف ماء الزهر بعد إطفاء النار. 4. يُسكب الخليط بخطوط متشابكة في الزيت ويقلى حتى يصبح ذهبياً. 5. تُنقل الزلابية إلى القطر ثم تُصفى وتقدم بعد أن تبرد قليلاً.",
+    "description": "حلوى مقلية على شكل خيوط متشابكة تُسقى بالقطر، وترتبط بأجواء رمضان والأسواق الموسمية.",
+    "video": null,
+    "author": "تحرير كوزينة DZ",
+    "authorLink": null,
+    "date": "2026-11-30",
+    "steps": [
+      {
+        "order": 1,
+        "text": "يُمزج الدقيق والنشا والخميرة والماء حتى يتكون خليط لين قابل للسكب.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُترك الخليط ليتخمر ويظهر على سطحه بعض الفقاعات.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "يُحضّر القطر بغلي السكر والماء والليمون ثم يضاف ماء الزهر بعد إطفاء النار.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "يُسكب الخليط بخطوط متشابكة في الزيت ويقلى حتى يصبح ذهبياً.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "تُنقل الزلابية إلى القطر ثم تُصفى وتقدم بعد أن تبرد قليلاً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "algerien",
+    "region": "منتشرة في مختلف مناطق الجزائر",
+    "occasion": "رمضان والمناسبات",
+    "season": "رمضان",
+    "editorialNote": "صيغة منزلية تحريرية مبسطة؛ تختلف المقادير والتفاصيل بين العائلات والمناطق. لم تُنسب هذه الصيغة إلى مصدر واحد ولم تُختبر ميدانياً.",
+    "sources": [
+      {
+        "name": "بوابة السياحة الجزائرية – المطبخ الجزائري",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-cuisine",
+        "note": "مرجع عام للتنوع الجهوي وتقاليد الأطباق الجزائرية."
+      },
+      {
+        "name": "بوابة السياحة الجزائرية – الحرف والمطبخ",
+        "url": "https://visitalgeria.dz/en/culture-history/algerian-crafts-and-cuisine",
+        "note": "توضح اختلاف أسماء الأطباق وصيغها بين المدن والعائلات."
+      }
+    ]
   }
 ]

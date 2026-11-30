@@ -97,6 +97,8 @@ def schema(recipe: dict) -> str:
             {'@type': 'HowToStep', 'text': item} for item in steps(recipe) if item
         ],
     }
+    if recipe.get('sources'):
+        data['isBasedOn'] = [source.get('url') for source in recipe['sources'] if source.get('url')]
     if recipe.get('video'):
         data['video'] = {'@type': 'VideoObject', 'contentUrl': recipe['video'], 'name': recipe['title']}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
@@ -110,6 +112,12 @@ def render(recipe: dict) -> str:
     ingredients = ''.join(f'<li>{esc(item)}</li>' for item in recipe.get('ingredients', []))
     method = ''.join(f'<li>{esc(item)}</li>' for item in steps(recipe) if item)
     video = video_embed(recipe.get('video'), title)
+    context_values = [recipe.get('region'), recipe.get('occasion'), recipe.get('season')]
+    context_html = ''.join(f'<span>{esc(value)}</span>' for value in context_values if value)
+    context_html = f'<p class="recipe-context">{context_html}</p>' if context_html else ''
+    editorial_html = f'<p class="editorial-note">{esc(recipe.get("editorialNote"))}</p>' if recipe.get('editorialNote') else ''
+    sources_html = ''.join(f'<li><a href="{esc(source.get("url"))}" target="_blank" rel="noopener noreferrer">{esc(source.get("name"))}</a><span>{esc(source.get("note"))}</span></li>' for source in recipe.get('sources', []))
+    sources_html = f'<section class="recipe-sources"><h2>مصادر ومراجع</h2><ul>{sources_html}</ul></section>' if sources_html else ''
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -162,15 +170,16 @@ def render(recipe: dict) -> str:
   </div>
   <main class="recipe-page">
     <article class="recipe" itemscope itemtype="https://schema.org/Recipe">
-      <header class="recipe-header"><h2 itemprop="name">{title}</h2><p class="recipe-meta">نشر: {esc(recipe.get('author') or 'كوزينة DZ')} · {esc(recipe.get('date'))}</p></header>
+      <header class="recipe-header"><h2 itemprop="name">{title}</h2><p class="recipe-meta">نشر: {esc(recipe.get('author') or 'كوزينة DZ')} · {esc(recipe.get('date'))}</p>{context_html}</header>
       <figure class="recipe-media"><img src="{image}" alt="{title}" itemprop="image" width="800" height="500"></figure>
       <div class="recipe-layout">
         <div class="recipe-primary">
-          <section class="recipe-description"><h2>عن الوصفة</h2><p itemprop="description">{description}</p></section>
+          <section class="recipe-description"><h2>عن الوصفة</h2><p itemprop="description">{description}</p>{editorial_html}</section>
           {ad_block('6118497380', 'in-article', 'fluid', layout='in-article')}
           <section class="recipe-method"><h2>طريقة التحضير</h2><ol itemprop="recipeInstructions">{method}</ol></section>
           {ad_block('7319898418', 'in-article', 'fluid', layout='in-article')}
 {video}
+          {sources_html}
         </div>
         <aside class="recipe-sidebar">
           <section class="recipe-ingredients"><h2>المقادير</h2><ul itemprop="recipeIngredient">{ingredients}</ul></section>
@@ -240,6 +249,8 @@ def schema(recipe: dict) -> str:
         data['totalTime'] = f'PT{int(prep + cook)}M'
     if recipe.get('servings'):
         data['recipeYield'] = str(recipe['servings'])
+    if recipe.get('sources'):
+        data['isBasedOn'] = [source.get('url') for source in recipe['sources'] if source.get('url')]
     if recipe.get('video'):
         data['video'] = {'@type': 'VideoObject', 'contentUrl': recipe['video'], 'name': recipe['title']}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
@@ -275,6 +286,12 @@ def render(recipe: dict) -> str:
         for item in related
     )
     video = video_embed(recipe.get('video'), title)
+    context_values = [recipe.get('region'), recipe.get('occasion'), recipe.get('season')]
+    context_html = ''.join(f'<span>{esc(value)}</span>' for value in context_values if value)
+    context_html = f'<p class="recipe-context">{context_html}</p>' if context_html else ''
+    editorial_html = f'<p class="editorial-note">{esc(recipe.get("editorialNote"))}</p>' if recipe.get('editorialNote') else ''
+    sources_html = ''.join(f'<li><a href="{esc(source.get("url"))}" target="_blank" rel="noopener noreferrer">{esc(source.get("name"))}</a><span>{esc(source.get("note"))}</span></li>' for source in recipe.get('sources', []))
+    sources_html = f'<section class="recipe-sources"><h2>مصادر ومراجع</h2><ul>{sources_html}</ul></section>' if sources_html else ''
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -327,16 +344,17 @@ def render(recipe: dict) -> str:
   </div>
   <main class="recipe-page">
     <article class="recipe" itemscope itemtype="https://schema.org/Recipe">
-      <header class="recipe-header"><h2 itemprop="name">{title}</h2><p class="recipe-meta">نشر: {esc(recipe.get('author') or 'كوزينة DZ')} · {esc(recipe.get('date'))}</p></header>
+      <header class="recipe-header"><h2 itemprop="name">{title}</h2><p class="recipe-meta">نشر: {esc(recipe.get('author') or 'كوزينة DZ')} · {esc(recipe.get('date'))}</p>{context_html}</header>
       <figure class="recipe-media"><img src="{image}" alt="{title}" itemprop="image" width="800" height="500"></figure>
       <section class="recipe-facts" aria-label="معلومات الوصفة">{facts_html}</section>
       <div class="recipe-layout">
         <div class="recipe-primary">
-          <section class="recipe-description"><h2>عن الوصفة</h2><p itemprop="description">{description}</p></section>
+          <section class="recipe-description"><h2>عن الوصفة</h2><p itemprop="description">{description}</p>{editorial_html}</section>
           {ad_block('6118497380', 'in-article', 'fluid', layout='in-article')}
           <section class="recipe-method"><h2>طريقة التحضير</h2><ol class="recipe-steps" itemprop="recipeInstructions">{method}</ol></section>
           {ad_block('7319898418', 'in-article', 'fluid', layout='in-article')}
           {video}
+          {sources_html}
         </div>
         <aside class="recipe-sidebar">
           <section class="recipe-ingredients"><h2>المقادير <small>ضع علامة أمام ما جهزته</small></h2><ul class="recipe-ingredient-list">{ingredients}</ul></section>
