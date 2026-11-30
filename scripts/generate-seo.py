@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE='https://imadtbn.github.io/kozina.dz'
 SITE='كوزينة DZ'
 DEFAULT_IMAGE=f'{BASE}/images/team-cooks.jpg'
-LABELS={'index.html':'الرئيسية','algerien':'الطبخ الجزائري','salads':'السلطات','diet':'الحميات الغذائية','traditional-desserts':'الحلويات التقليدية','modern-desserts':'الحلويات العصرية','about':'من نحن','contact':'اتصل بنا','privacy':'سياسة الخصوصية'}
+LABELS={'index.html':'الرئيسية','algerien':'الطبخ الجزائري','salads':'السلطات','diet':'الحميات الغذائية','traditional-desserts':'الحلويات التقليدية','modern-desserts':'الحلويات العصرية','about':'من نحن','contact':'اتصل بنا','privacy':'سياسة الخصوصية','seasonal':'وصفات الموسم والمناسبات','favorites':'المفضلة'}
 DATA={'algerien':'data/algerien.json','salads':'data/salads.json','diet':'data/diet.json','traditional-desserts':'data/traditional-desserts.json','modern-desserts':'data/modern-desserts.json'}
 COLLECTION={k:k for k in DATA}
 COLLECTION['traditional']='algerien'
@@ -118,7 +118,7 @@ def add_sitemap_footer(text,rel):
     return re.sub(r'</footer>',f'<p class="footer-sitemap"><a href="{href}">خريطة الموقع</a></p>\n</footer>',text,count=1,flags=re.I)
 
 def make_html_sitemap(groups):
-    static=[('index.html','الرئيسية'),('pages/algerien.html','الطبخ الجزائري'),('pages/salads.html','السلطات'),('pages/diet.html','الحميات الغذائية'),('pages/traditional-desserts.html','الحلويات التقليدية'),('pages/modern-desserts.html','الحلويات العصرية'),('pages/about.html','من نحن'),('pages/contact.html','اتصل بنا'),('pages/privacy.html','سياسة الخصوصية')]
+    static=[('index.html','الرئيسية'),('pages/algerien.html','الطبخ الجزائري'),('pages/salads.html','السلطات'),('pages/diet.html','الحميات الغذائية'),('pages/traditional-desserts.html','الحلويات التقليدية'),('pages/modern-desserts.html','الحلويات العصرية'),('pages/seasonal.html','وصفات الموسم والمناسبات'),('pages/about.html','من نحن'),('pages/contact.html','اتصل بنا'),('pages/privacy.html','سياسة الخصوصية')]
     static_html=''.join(f'<li><a href="{p}">{n}</a></li>' for p,n in static)
     sections=[]
     for k,rows in groups.items():
@@ -150,7 +150,7 @@ def main():
         text=add_sitemap_footer(text,rel)
         p.write_text(text,encoding='utf-8')
     (ROOT/'sitemap.html').write_text(make_html_sitemap(groups),encoding='utf-8')
-    sitemap_paths=['index.html']+[f'pages/{p.name}' for p in sorted((ROOT/'pages').glob('*.html'))]+[f'recipes/{p.name}' for p in sorted((ROOT/'recipes').glob('*.html')) if p.name!='recipe.html']+['sitemap.html']
+    sitemap_paths=['index.html']+[f'pages/{p.name}' for p in sorted((ROOT/'pages').glob('*.html')) if p.name!='favorites.html']+[f'recipes/{p.name}' for p in sorted((ROOT/'recipes').glob('*.html')) if p.name!='recipe.html']+['sitemap.html']
     (ROOT/'sitemap.xml').write_text(make_xml(sitemap_paths),encoding='utf-8')
     print(f'SEO generated: {len(paths)} pages normalized, {len(sitemap_paths)} sitemap URLs, {len(by_slug)} recipes.')
 
