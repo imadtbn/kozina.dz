@@ -6,15 +6,69 @@
     "badge": "عصرية",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlgS_3IMN7jfT1T5rJvjQ5wcpsJMPZIqjxJ0gVrMuJJQ&s=10",
     "ingredients": [
-      "بسكويت دايجستيف",
-      "زبدة",
-      "جبن كريمي",
-      "قشطة",
-      "سكر",
-      "تمر",
-      "فستق حلبي",
-      "جيلاتين",
-      "فانيليا"
+      {
+        "name": "بسكويت دايجستيف",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "زبدة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "جبن كريمي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "قشطة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "سكر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "تمر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "فستق حلبي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "جيلاتين",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "فانيليا",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      }
     ],
     "method": "1. اطحن البسكويت واخلطه مع الزبدة المذابة، ثم رصه في قالب وضعه في الثلاجة. 2. اخفق الجبن الكريمي مع القشطة والسكر والفانيليا. 3. أذب الجيلاتين في ماء ساخن وأضفه للخليط. 4. اسكب الخليط فوق طبقة البسكويت واتركه يتماسك في الثلاجة. 5. زيّن التمر المقطع والفستق الحلبي قبل التقديم.",
     "description": "تشيز كيك بقاعدة بسكويت هشة، وحشوة كريمية غنية بطعم التمر والقشطة الجزائرية الأصيلة.",
@@ -24,12 +78,37 @@
     "date": "2026-03-06",
     "slug": "cheesecake-algerien",
     "steps": [
-      "اطحن البسكويت واخلطه مع الزبدة المذابة، ثم رصه في قالب وضعه في الثلاجة.",
-      "اخفق الجبن الكريمي مع القشطة والسكر والفانيليا.",
-      "أذب الجيلاتين في ماء ساخن وأضفه للخليط.",
-      "اسكب الخليط فوق طبقة البسكويت واتركه يتماسك في الثلاجة.",
-      "زيّن التمر المقطع والفستق الحلبي قبل التقديم."
-    ]
+      {
+        "order": 1,
+        "text": "اطحن البسكويت واخلطه مع الزبدة المذابة، ثم رصه في قالب وضعه في الثلاجة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "اخفق الجبن الكريمي مع القشطة والسكر والفانيليا.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "أذب الجيلاتين في ماء ساخن وأضفه للخليط.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "اسكب الخليط فوق طبقة البسكويت واتركه يتماسك في الثلاجة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "زيّن التمر المقطع والفستق الحلبي قبل التقديم.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   },
   {
     "id": 12,
@@ -38,13 +117,55 @@
     "badge": "عصرية",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyZpK-3XesiPSO6zICgj7osnT2ZDr2RYC2xDYyqXI6YlOFrAJpIK_01N0&s=10",
     "ingredients": [
-      "لوز مطحون",
-      "سكر ناعم",
-      "بياض بيض",
-      "سكر عادي",
-      "زعفران",
-      "شوكولاتة بيضاء",
-      "كريمة سائلة"
+      {
+        "name": "لوز مطحون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "سكر ناعم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "بياض بيض",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "سكر عادي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "زعفران",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "شوكولاتة بيضاء",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "كريمة سائلة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      }
     ],
     "method": "1. انخل اللوز مع السكر الناعم. 2. اخفق بياض البيض مع السكر حتى تحص على مرنغ. 3. أضف خليط اللوز والزعفران واخلط بحركات طي حتى تحصل على قوام الماكروناج. 4. شكل دوائر على صينية واتركها ترتاح لتتشكل قشرة. 5. اخبز في 150 درجة مئوية لمدة 15 دقيقة. 6. للحشوة: سخن الكريمة واسكبها على الشوكولاتة البيضاء وأضف الزعفران واخلط، ثم استخدمها لحشو الماكرون.",
     "description": "ماكرون هش بنكهة اللوز المحمص والزعفران الفاخر، مع حشوة شوكولاتة بيضاء كريمية.",
@@ -54,13 +175,42 @@
     "date": "2025-03-05",
     "slug": "macarons-amandes-safran",
     "steps": [
-      "انخل اللوز مع السكر الناعم.",
-      "اخفق بياض البيض مع السكر حتى تحص على مرنغ.",
-      "أضف خليط اللوز والزعفران واخلط بحركات طي حتى تحصل على قوام الماكروناج.",
-      "شكل دوائر على صينية واتركها ترتاح لتتشكل قشرة.",
-      "اخبز في 150 درجة مئوية لمدة 15 دقيقة.",
-      "للحشوة: سخن الكريمة واسكبها على الشوكولاتة البيضاء وأضف الزعفران واخلط، ثم استخدمها لحشو الماكرون."
-    ]
+      {
+        "order": 1,
+        "text": "انخل اللوز مع السكر الناعم.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "اخفق بياض البيض مع السكر حتى تحص على مرنغ.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "أضف خليط اللوز والزعفران واخلط بحركات طي حتى تحصل على قوام الماكروناج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "شكل دوائر على صينية واتركها ترتاح لتتشكل قشرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "اخبز في 150 درجة مئوية لمدة 15 دقيقة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 6,
+        "text": "للحشوة: سخن الكريمة واسكبها على الشوكولاتة البيضاء وأضف الزعفران واخلط، ثم استخدمها لحشو الماكرون.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   },
   {
     "id": 13,
@@ -69,18 +219,90 @@
     "badge": "عصرية",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpkTn50NW5_wPwDOJRUPaF7mUAoY_-wPhunDFoK8SlsZyJUkkT3qQ2BCQ&s=10",
     "ingredients": [
-      "دقيق",
-      "كاكاو",
-      "سكر",
-      "زبدة",
-      "لبن",
-      "صبغة طعام حمراء",
-      "خل",
-      "بيكنج صودا",
-      "ملح",
-      "جبن كريمي",
-      "زبدة",
-      "سكر بودرة"
+      {
+        "name": "دقيق",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "كاكاو",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "سكر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "زبدة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "لبن",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "صبغة طعام حمراء",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "خل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "بيكنج صودا",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      },
+      {
+        "name": "جبن كريمي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 10
+      },
+      {
+        "name": "زبدة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 11
+      },
+      {
+        "name": "سكر بودرة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 12
+      }
     ],
     "method": "1. اخلط الدقيق والكاكاو والملح. 2. اخفق الزبدة مع السكر حتى يصبح خفيفاً. 3. أضف البيض والصبغة والخل. 4. أضف المكونات الجافة بالتبادل مع اللبن. 5. أذب البيكنج صودا في خل واخلطه سريعاً ثم أضفه للخليط. 6. اخبز في قالبين في 180 درجة لمدة 25-30 دقيقة. 7. لتحضير الكريمة: اخفق الجبن مع الزبدة والسكر البودرة. 8. حشو وتزيين الكيكة بالكريمة.",
     "description": "كيكة الريد فيلفت بقوام رطب ولون أحمر جذاب، مغطاة بكريمة الجبن الكلاسيكية.",
@@ -90,15 +312,52 @@
     "date": "2025-03-04",
     "slug": "red-velvet-algerienne",
     "steps": [
-      "اخلط الدقيق والكاكاو والملح.",
-      "اخفق الزبدة مع السكر حتى يصبح خفيفاً.",
-      "أضف البيض والصبغة والخل.",
-      "أضف المكونات الجافة بالتبادل مع اللبن.",
-      "أذب البيكنج صودا في خل واخلطه سريعاً ثم أضفه للخليط.",
-      "اخبز في قالبين في 180 درجة لمدة 25-30 دقيقة.",
-      "لتحضير الكريمة: اخفق الجبن مع الزبدة والسكر البودرة.",
-      "حشو وتزيين الكيكة بالكريمة."
-    ]
+      {
+        "order": 1,
+        "text": "اخلط الدقيق والكاكاو والملح.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "اخفق الزبدة مع السكر حتى يصبح خفيفاً.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "أضف البيض والصبغة والخل.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "أضف المكونات الجافة بالتبادل مع اللبن.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "أذب البيكنج صودا في خل واخلطه سريعاً ثم أضفه للخليط.",
+        "durationMinutes": null
+      },
+      {
+        "order": 6,
+        "text": "اخبز في قالبين في 180 درجة لمدة 25-30 دقيقة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 7,
+        "text": "لتحضير الكريمة: اخفق الجبن مع الزبدة والسكر البودرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 8,
+        "text": "حشو وتزيين الكيكة بالكريمة.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   },
   {
     "id": 14,
@@ -107,13 +366,55 @@
     "badge": "عصرية",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuckCt77UIcTtVzcpVYj1xt-REzfyMM6J88A&s",
     "ingredients": [
-      "شوكولاتة سوداء",
-      "بيض",
-      "سكر",
-      "زبدة",
-      "كريمة سائلة",
-      "قشر برتقال",
-      "عصير برتقال"
+      {
+        "name": "شوكولاتة سوداء",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "بيض",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "سكر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "زبدة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "كريمة سائلة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "قشر برتقال",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "عصير برتقال",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      }
     ],
     "method": "1. أذب الشوكولاتة مع الزبدة في حمام مائي. 2. افصل بياض البيض عن الصفار. 3. اخفق الصفار مع السكر حتى يصبح فاتحاً. 4. أضف خليط الشوكولاتة إلى الصفار، ثم أضف قشر وعصير البرتقال. 5. اخفق بياض البيض مع سكر حتى الحصول على مرنغ. 6. اخلط المرنغ مع خليط الشوكولاتة بحركات هادئة. 7. اخفق الكريمة حتى تتماسك وأضفها للمزيج. 8. وزع في أكواب واتركه يبرد في الثلاجة 4 ساعات.",
     "description": "موس شوكولاتة غني وقوامه خفيف، مع نكهة الحمضيات المنعشة من البرتقال.",
@@ -123,15 +424,52 @@
     "date": "2025-03-03",
     "slug": "mousse-chocolat-orange",
     "steps": [
-      "أذب الشوكولاتة مع الزبدة في حمام مائي.",
-      "افصل بياض البيض عن الصفار.",
-      "اخفق الصفار مع السكر حتى يصبح فاتحاً.",
-      "أضف خليط الشوكولاتة إلى الصفار، ثم أضف قشر وعصير البرتقال.",
-      "اخفق بياض البيض مع سكر حتى الحصول على مرنغ.",
-      "اخلط المرنغ مع خليط الشوكولاتة بحركات هادئة.",
-      "اخفق الكريمة حتى تتماسك وأضفها للمزيج.",
-      "وزع في أكواب واتركه يبرد في الثلاجة 4 ساعات."
-    ]
+      {
+        "order": 1,
+        "text": "أذب الشوكولاتة مع الزبدة في حمام مائي.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "افصل بياض البيض عن الصفار.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "اخفق الصفار مع السكر حتى يصبح فاتحاً.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "أضف خليط الشوكولاتة إلى الصفار، ثم أضف قشر وعصير البرتقال.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "اخفق بياض البيض مع سكر حتى الحصول على مرنغ.",
+        "durationMinutes": null
+      },
+      {
+        "order": 6,
+        "text": "اخلط المرنغ مع خليط الشوكولاتة بحركات هادئة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 7,
+        "text": "اخفق الكريمة حتى تتماسك وأضفها للمزيج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 8,
+        "text": "وزع في أكواب واتركه يبرد في الثلاجة 4 ساعات.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   },
   {
     "id": 15,
@@ -140,12 +478,48 @@
     "badge": "عصرية",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2n3w64bY_a1kEnvDgl6u2YG4d0Aiq1Gh77A&s",
     "ingredients": [
-      "حليب",
-      "كريمة سائلة",
-      "بيض",
-      "سكر",
-      "قهوة سريعة الذوبان",
-      "فانيليا"
+      {
+        "name": "حليب",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "كريمة سائلة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "بيض",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "سكر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "قهوة سريعة الذوبان",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "فانيليا",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      }
     ],
     "method": "1. سخن الحليب مع الكريمة والقهوة والفانيليا دون غليان. 2. اخفق البيض مع السكر حتى يذوب. 3. صب الحليب الساخن تدريجياً على البيض مع الخفق. 4. لتحضير الكراميل: ذوّب سكر مع ماء في قدر حتى يصبح ذهبياً، ثم اسكبه في قوالب. 5. صب خليط الكاسترد فوق الكراميل. 6. اخبز في حمام مائي في فرن 160 درجة لمدة 45 دقيقة. 7. برد ثم اقلب القوالب للتقديم.",
     "description": "كريم كراميل ناعم مع لمسة من القهوة، يذوب في الفم بمذاق لا يقاوم.",
@@ -155,14 +529,47 @@
     "date": "2025-03-02",
     "slug": "creme-caramel-cafe",
     "steps": [
-      "سخن الحليب مع الكريمة والقهوة والفانيليا دون غليان.",
-      "اخفق البيض مع السكر حتى يذوب.",
-      "صب الحليب الساخن تدريجياً على البيض مع الخفق.",
-      "لتحضير الكراميل: ذوّب سكر مع ماء في قدر حتى يصبح ذهبياً، ثم اسكبه في قوالب.",
-      "صب خليط الكاسترد فوق الكراميل.",
-      "اخبز في حمام مائي في فرن 160 درجة لمدة 45 دقيقة.",
-      "برد ثم اقلب القوالب للتقديم."
-    ]
+      {
+        "order": 1,
+        "text": "سخن الحليب مع الكريمة والقهوة والفانيليا دون غليان.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "اخفق البيض مع السكر حتى يذوب.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "صب الحليب الساخن تدريجياً على البيض مع الخفق.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "لتحضير الكراميل: ذوّب سكر مع ماء في قدر حتى يصبح ذهبياً، ثم اسكبه في قوالب.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "صب خليط الكاسترد فوق الكراميل.",
+        "durationMinutes": null
+      },
+      {
+        "order": 6,
+        "text": "اخبز في حمام مائي في فرن 160 درجة لمدة 45 دقيقة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 7,
+        "text": "برد ثم اقلب القوالب للتقديم.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   },
   {
     "id": 16,
@@ -171,17 +578,83 @@
     "badge": "عصرية",
     "image": "https://albiladdaily.com/wp-content/uploads/2020/03/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%AA%D8%A7%D8%B1%D8%AA-%D8%A7%D9%84%D9%81%D9%88%D8%A7%D9%83%D9%87.jpg",
     "ingredients": [
-      "عجينة سكر",
-      "حليب",
-      "صفار بيض",
-      "سكر",
-      "نشاء",
-      "فانيليا",
-      "زبدة",
-      "مانجو",
-      "فراولة",
-      "كيوي",
-      "جلاش ميرينغ"
+      {
+        "name": "عجينة سكر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "حليب",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "صفار بيض",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "سكر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "نشاء",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "فانيليا",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "زبدة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "مانجو",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "فراولة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      },
+      {
+        "name": "كيوي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 10
+      },
+      {
+        "name": "جلاش ميرينغ",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 11
+      }
     ],
     "method": "1. اخبز العجينة في قالب تارت حتى تذبل. 2. لتحضير كريمة الباتسيير: سخن الحليب مع الفانيليا، اخفق الصفار مع السكر والنشاء، ثم أضف الحليب الساخن واعد الكل للنار حتى يثخن. أضف الزبدة. 3. املأ قاع التارت بالكريمة. 4. قطع الفواكه وزينها على الوجه. 5. ادهن الفواكه بالجلاش اللامع. 6. قدمها باردة.",
     "description": "تارت مقرمش بحشوة كريمة ناعمة، مغطى بتشكيلة من الفواكه الطازجة بألوانها الزاهية.",
@@ -191,12 +664,41 @@
     "date": "2025-03-01",
     "slug": "tarte-fruits-tropicaux",
     "steps": [
-      "اخبز العجينة في قالب تارت حتى تذبل.",
-      "لتحضير كريمة الباتسيير: سخن الحليب مع الفانيليا، اخفق الصفار مع السكر والنشاء، ثم أضف الحليب الساخن واعد الكل للنار حتى يثخن. أضف الزبدة.",
-      "املأ قاع التارت بالكريمة.",
-      "قطع الفواكه وزينها على الوجه.",
-      "ادهن الفواكه بالجلاش اللامع.",
-      "قدمها باردة."
-    ]
+      {
+        "order": 1,
+        "text": "اخبز العجينة في قالب تارت حتى تذبل.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "لتحضير كريمة الباتسيير: سخن الحليب مع الفانيليا، اخفق الصفار مع السكر والنشاء، ثم أضف الحليب الساخن واعد الكل للنار حتى يثخن. أضف الزبدة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "املأ قاع التارت بالكريمة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "قطع الفواكه وزينها على الوجه.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "ادهن الفواكه بالجلاش اللامع.",
+        "durationMinutes": null
+      },
+      {
+        "order": 6,
+        "text": "قدمها باردة.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   }
 ]
