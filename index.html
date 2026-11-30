@@ -240,6 +240,7 @@
     <link rel="stylesheet" href="style/style-main.css">
 
     <link rel="manifest" href="manifest.json">
+    <link rel="preload" as="image" href="images/team-cooks.jpg" fetchpriority="high">
     <meta name="theme-color" content="#e67e22">
 
     <link rel="stylesheet" href="style/ads.css">
@@ -318,6 +319,13 @@
 </nav>
 <!-- المحتوى الرئيسي -->
 <main>
+        <section class="section seasonal-section" aria-labelledby="seasonal-title">
+  <div class="section-header">
+    <h2 id="seasonal-title"><i class="fas fa-calendar-alt" aria-hidden="true"></i> وصفات الموسم والمناسبات <span class="badge-section">مختارة حسب الموسم</span></h2>
+    <a href="pages/seasonal.html" class="view-all" data-seasonal-link="all">كل الوصفات الموسمية <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  </div>
+  <div class="cards-grid" id="seasonal-cards" aria-live="polite"></div>
+</section>
         <!-- قسم الطبخ الجزائري -->
         <section class="section">
             <div class="section-header">
