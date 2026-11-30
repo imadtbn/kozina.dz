@@ -31,7 +31,9 @@
 
   function createImage(src, alt, className) {
     const image = makeElement('img', className);
-    image.src = safeUrl(src, ['http:', 'https:']) || (window.location.pathname.includes('/pages/') ? '../images/couscous.jpg' : 'images/couscous.jpg');
+    const inPages = window.location.pathname.includes('/pages/');
+    const imagePath = /^(?:https?:)?\\/\\//i.test(String(src || '')) ? src : (inPages ? '../' : '') + String(src || '').replace(/^\\.\\//, '');
+    image.src = safeUrl(imagePath, ['http:', 'https:']) || (inPages ? '../images/couscous.jpg' : 'images/couscous.jpg');
     image.alt = alt || 'صورة وصفة';
     image.loading = 'lazy';
     image.width = 640;
@@ -39,7 +41,7 @@
     image.addEventListener('error', function () {
       if (!image.dataset.fallback) {
         image.dataset.fallback = 'true';
-        image.src = window.location.pathname.includes('/pages/') ? '../images/couscous.jpg' : 'images/couscous.jpg';
+        image.src = inPages ? '../images/couscous.jpg' : 'images/couscous.jpg';
       }
     });
     return image;
@@ -56,7 +58,7 @@
   function recipeText(recipe) {
     const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients.map(ingredientLabel).join('، ') : recipe.ingredients;
     const steps = Array.isArray(recipe.steps) ? recipe.steps.map((step) => typeof step === 'string' ? step : step.text).join(' ') : recipe.method;
-    return [recipe.title, ingredients, steps, recipe.description, recipe.author, recipe.badge, recipe.category, recipe.difficulty].join(' ');
+    return [recipe.title, ingredients, steps, recipe.description, recipe.author, recipe.badge, recipe.category, recipe.difficulty, recipe.region, recipe.occasion, recipe.season].join(' ');
   }
 
   function recipeFacts(recipe) {
