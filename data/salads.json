@@ -6,12 +6,48 @@
     "badge": "تقليدي",
     "image": "https://via.placeholder.com/300x200",
     "ingredients": [
-      "كينوا",
-      "خيار",
-      "طماطم",
-      "فلفل ألوان",
-      "ليمون",
-      "زيت زيتون"
+      {
+        "name": "كينوا",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "خيار",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "فلفل ألوان",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "ليمون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      }
     ],
     "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
     "description": "وصفة سلطة الكينوا المنعشة والمثالية للرجيم. غنية بالألياف والبروتين.",
@@ -21,12 +57,38 @@
     "date": "2024-03-20",
     "slug": "salade-quinoa-legumes",
     "steps": [
-      "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-      "قطّع الخضار إلى مكعبات صغيرة.",
-      "اخلط الكينوا مع الخضار في وعاء.",
-      "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-      "قدّمه بارداً."
-    ]
+      {
+        "order": 1,
+        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "قدّمه بارداً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads"
   },
   {
     "id": 2,
@@ -35,12 +97,48 @@
     "badge": "تقليدي",
     "image": "https://via.placeholder.com/300x200",
     "ingredients": [
-      "عدس",
-      "جزر",
-      "كرفس",
-      "بصل",
-      "ثوم",
-      "كمون"
+      {
+        "name": "عدس",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "جزر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "كرفس",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "ثوم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "كمون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      }
     ],
     "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
     "description": "شوربة عدس شهية ومشبعة، منخفضة السعرات ومناسبة للدايت.",
@@ -50,12 +148,38 @@
     "date": "2024-03-18",
     "slug": "soupe-lentilles-legumes",
     "steps": [
-      "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-      "قطّع الخضار إلى مكعبات صغيرة.",
-      "اخلط الكينوا مع الخضار في وعاء.",
-      "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-      "قدّمه بارداً."
-    ]
+      {
+        "order": 1,
+        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "قدّمه بارداً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads"
   },
   {
     "id": 3,
@@ -64,11 +188,41 @@
     "badge": "نظام عذائي",
     "image": "https://via.placeholder.com/300x200",
     "ingredients": [
-      "صدر دجاج",
-      "بروكلي",
-      "جزر",
-      "بهارات",
-      "زيت زيتون"
+      {
+        "name": "صدر دجاج",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "بروكلي",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "جزر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "بهارات",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      }
     ],
     "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
     "description": "وجبة متكاملة غنية بالبروتين وقليلة الدهون.",
@@ -78,12 +232,38 @@
     "date": "2024-03-15",
     "slug": "poulet-grille-aux-legumes-salade",
     "steps": [
-      "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-      "قطّع الخضار إلى مكعبات صغيرة.",
-      "اخلط الكينوا مع الخضار في وعاء.",
-      "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-      "قدّمه بارداً."
-    ]
+      {
+        "order": 1,
+        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "قدّمه بارداً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads"
   },
   {
     "id": 4,
@@ -92,11 +272,41 @@
     "badge": "نظام عذائي",
     "image": "https://via.placeholder.com/300x200",
     "ingredients": [
-      "لحم مفروم",
-      "جبن مبشور",
-      "عجينة",
-      "كريمة",
-      "بيض"
+      {
+        "name": "لحم مفروم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "جبن مبشور",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "عجينة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "كريمة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "بيض",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      }
     ],
     "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
     "description": "وصفة غنية بالسعرات الحرارية لمن يعانون من النحافة.",
@@ -106,12 +316,38 @@
     "date": "2024-03-17",
     "slug": "gratin-viande-fromage-salade",
     "steps": [
-      "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-      "قطّع الخضار إلى مكعبات صغيرة.",
-      "اخلط الكينوا مع الخضار في وعاء.",
-      "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-      "قدّمه بارداً."
-    ]
+      {
+        "order": 1,
+        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "قدّمه بارداً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads"
   },
   {
     "id": 5,
@@ -120,11 +356,41 @@
     "badge": "عصري",
     "image": "https://via.placeholder.com/300x200",
     "ingredients": [
-      "بطاطس",
-      "زبدة",
-      "كريمة طبخ",
-      "جبن",
-      "ملح"
+      {
+        "name": "بطاطس",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "زبدة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "جبن",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      }
     ],
     "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
     "description": "بطاطا مهروسة كريمية غنية بالدهون الصحية.",
@@ -134,12 +400,38 @@
     "date": "2024-03-12",
     "slug": "puree-pommes-de-terre-salade",
     "steps": [
-      "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-      "قطّع الخضار إلى مكعبات صغيرة.",
-      "اخلط الكينوا مع الخضار في وعاء.",
-      "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-      "قدّمه بارداً."
-    ]
+      {
+        "order": 1,
+        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "قدّمه بارداً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads"
   },
   {
     "id": 6,
@@ -148,11 +440,41 @@
     "badge": "عصري",
     "image": "https://via.placeholder.com/300x200",
     "ingredients": [
-      "تمر",
-      "حليب كامل الدسم",
-      "موز",
-      "زبدة فول سوداني",
-      "عسل"
+      {
+        "name": "تمر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "حليب كامل الدسم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "موز",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "زبدة فول سوداني",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "عسل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      }
     ],
     "method": "1. اسلق الكينوا لمدة 15 دقيقة حتى تنضج. 2. قطّع الخضار إلى مكعبات صغيرة. 3. اخلط الكينوا مع الخضار في وعاء. 4. أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة. 5. قدّمه بارداً.",
     "description": "مشروب عالي السعرات الحرارية لزيادة الوزن بطريقة صحية.",
@@ -162,11 +484,37 @@
     "date": "2024-03-10",
     "slug": "cocktail-dattes-fruits-secs-salade",
     "steps": [
-      "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
-      "قطّع الخضار إلى مكعبات صغيرة.",
-      "اخلط الكينوا مع الخضار في وعاء.",
-      "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
-      "قدّمه بارداً."
-    ]
+      {
+        "order": 1,
+        "text": "اسلق الكينوا لمدة 15 دقيقة حتى تنضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "قطّع الخضار إلى مكعبات صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "اخلط الكينوا مع الخضار في وعاء.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "أضف عصير الليمون وزيت الزيتون والملح حسب الرغبة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "قدّمه بارداً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": [],
+    "collection": "salads"
   }
 ]

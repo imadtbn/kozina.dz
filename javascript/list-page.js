@@ -19,28 +19,49 @@ document.addEventListener('DOMContentLoaded', async function () {
   const searchInput = document.getElementById('search-input');
   const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
   const modal = document.getElementById('recipeModal');
+
+  const filterBar = document.querySelector('.filter-buttons');
+  if (filterBar) {
+    const makeSelect = (labelText, options, onChange) => {
+      const label = document.createElement('label');
+      label.className = 'recipe-filter-select';
+      label.appendChild(document.createTextNode(labelText + ' '));
+      const select = document.createElement('select');
+      options.forEach(([value, text]) => {
+        const option = document.createElement('option'); option.value = value; option.textContent = text; select.appendChild(option);
+      });
+      select.addEventListener('change', onChange);
+      label.appendChild(select); filterBar.appendChild(label);
+    };
+    makeSelect('الصعوبة:', [['all','كل المستويات'],['easy','سهلة'],['medium','متوسطة'],['hard','صعبة']], (e) => { activeDifficulty = e.target.value; visibleCount = 4; render(); });
+    makeSelect('المدة:', [['all','كل المدد'],['30','حتى 30 دقيقة'],['60','30 إلى 60 دقيقة'],['long','أكثر من ساعة']], (e) => { activeTime = e.target.value; visibleCount = 4; render(); });
+    makeSelect('الترتيب:', [['newest','الأحدث'],['shortest','الأقصر وقتاً']], (e) => { sortMode = e.target.value; render(); });
+  }
+
   const closeButton = modal?.querySelector('.close-modal');
   let recipes = [];
   let visibleCount = 4;
   let activeFilter = 'all';
+  let activeDifficulty = 'all';
+  let activeTime = 'all';
+  let sortMode = 'newest';
 
   function filteredRecipes() {
     const query = ui.normalizeText(searchInput?.value || '');
     return recipes.filter(function (recipe) {
       const matchesFilter = activeFilter === 'all' || recipe.category === activeFilter;
-      const matchesSearch = !query || ui.normalizeText([
-        recipe.title,
-        recipe.description,
-        recipe.author,
-        recipe.badge,
-        ...(Array.isArray(recipe.ingredients) ? recipe.ingredients : [recipe.ingredients]),
-      ].join(' ')).includes(query);
-      return matchesFilter && matchesSearch;
+      const matchesSearch = !query || ui.normalizeText(ui.recipeText(recipe)).includes(query);
+      const matchesDifficulty = activeDifficulty === 'all' || recipe.difficulty === activeDifficulty;
+      const totalTime = Number(recipe.prepTimeMinutes || 0) + Number(recipe.cookTimeMinutes || 0);
+      const matchesTime = activeTime === 'all' || (activeTime === '30' && totalTime > 0 && totalTime <= 30) || (activeTime === '60' && totalTime > 30 && totalTime <= 60) || (activeTime === 'long' && totalTime > 60);
+      return matchesFilter && matchesSearch && matchesDifficulty && matchesTime;
     });
   }
 
   function render() {
-    const filtered = filteredRecipes();
+    const filtered = filteredRecipes().sort((a, b) => sortMode === 'shortest'
+      ? ((Number(a.prepTimeMinutes || 0) + Number(a.cookTimeMinutes || 0)) || Infinity) - ((Number(b.prepTimeMinutes || 0) + Number(b.cookTimeMinutes || 0)) || Infinity)
+      : new Date(b.date || 0) - new Date(a.date || 0));
     const visible = filtered.slice(0, visibleCount);
     grid.replaceChildren();
     visible.forEach((recipe) => grid.appendChild(ui.createCard(recipe, { onOpen: openModal })));

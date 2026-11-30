@@ -189,9 +189,195 @@ def render(recipe: dict) -> str:
 </html>
 '''
 
+
+
+def ingredient_name(item: object) -> str:
+    if isinstance(item, dict):
+        return str(item.get('name') or '')
+    return str(item or '')
+
+
+def ingredient_label(item: object) -> str:
+    if not isinstance(item, dict):
+        return esc(item)
+    parts = [str(item.get('quantity') or '').strip(), str(item.get('unit') or '').strip(), str(item.get('name') or '').strip()]
+    label = ' '.join(part for part in parts if part)
+    if item.get('note'):
+        label += f" ({item['note']})"
+    return esc(label)
+
+
+def steps(recipe: dict) -> list[str]:
+    values = recipe.get('steps') or []
+    if values:
+        return [str(item.get('text') or '') if isinstance(item, dict) else str(item) for item in values]
+    return [recipe.get('method', '')]
+
+
+def schema(recipe: dict) -> str:
+    data = {
+        '@context': 'https://schema.org',
+        '@type': 'Recipe',
+        'name': recipe['title'],
+        'image': [image_url(recipe['image'])],
+        'author': {'@type': 'Person', 'name': recipe.get('author') or 'كوزينة DZ'},
+        'datePublished': recipe.get('date'),
+        'description': recipe.get('description'),
+        'recipeCategory': recipe.get('category'),
+        'recipeIngredient': [ingredient_name(item) for item in recipe.get('ingredients', [])],
+        'recipeInstructions': [
+            {'@type': 'HowToStep', 'position': index, 'text': item}
+            for index, item in enumerate(steps(recipe), 1) if item
+        ],
+    }
+    prep = recipe.get('prepTimeMinutes')
+    cook = recipe.get('cookTimeMinutes')
+    if isinstance(prep, (int, float)) and prep > 0:
+        data['prepTime'] = f'PT{int(prep)}M'
+    if isinstance(cook, (int, float)) and cook > 0:
+        data['cookTime'] = f'PT{int(cook)}M'
+    if isinstance(prep, (int, float)) and isinstance(cook, (int, float)) and prep > 0 and cook > 0:
+        data['totalTime'] = f'PT{int(prep + cook)}M'
+    if recipe.get('servings'):
+        data['recipeYield'] = str(recipe['servings'])
+    if recipe.get('video'):
+        data['video'] = {'@type': 'VideoObject', 'contentUrl': recipe['video'], 'name': recipe['title']}
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+
+
+def render(recipe: dict) -> str:
+    title = esc(recipe['title'])
+    description = esc(recipe.get('description'))
+    image = esc(image_url(recipe['image']))
+    canonical = f'https://imadtbn.github.io/kozina.dz/recipes/{esc(recipe["slug"])}.html'
+    ingredients = ''.join(
+        f'<li class="ingredient-item"><label><input type="checkbox"> <span>{ingredient_label(item)}</span></label></li>'
+        for item in recipe.get('ingredients', []) if ingredient_name(item)
+    )
+    method = ''.join(
+        f'<li class="recipe-step"><span class="step-number">{index}</span><p>{esc(item)}</p></li>'
+        for index, item in enumerate(steps(recipe), 1) if item
+    )
+    prep = recipe.get('prepTimeMinutes')
+    cook = recipe.get('cookTimeMinutes')
+    servings = recipe.get('servings')
+    difficulty = recipe.get('difficulty')
+    facts = [
+        ('وقت التحضير', f'{prep} دقيقة' if prep else 'غير محدد'),
+        ('وقت الطهي', f'{cook} دقيقة' if cook else 'غير محدد'),
+        ('الحصص', str(servings) if servings else 'غير محدد'),
+        ('الصعوبة', {'easy': 'سهلة', 'medium': 'متوسطة', 'hard': 'صعبة'}.get(difficulty, 'غير محددة')),
+    ]
+    facts_html = ''.join(f'<div class="recipe-fact"><span>{esc(label)}</span><strong>{esc(value)}</strong></div>' for label, value in facts)
+    related = recipe.get('_relatedRecipes', [])
+    related_html = ''.join(
+        f'<a class="related-recipe-card" href="{esc("../recipes/" + item["slug"] + ".html")}"><img src="{esc(image_url(item["image"]))}" alt="{esc(item["title"])}" loading="lazy"><span>{esc(item["title"])}</span></a>'
+        for item in related
+    )
+    video = video_embed(recipe.get('video'), title)
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title} | كوزينة DZ</title>
+  <meta name="description" content="{description}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ar_DZ">
+  <meta property="og:title" content="{title} | كوزينة DZ">
+  <meta property="og:description" content="{description}">
+  <meta property="og:image" content="{image}">
+  <meta property="og:url" content="{canonical}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title} | كوزينة DZ">
+  <meta name="twitter:description" content="{description}">
+  <meta name="twitter:image" content="{image}">
+  <link rel="icon" href="../icons/logo kozina.webp" type="image/webp">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style/style-main.css">
+  <link rel="stylesheet" href="../style/commun-recipes-pages.css">
+  <link rel="stylesheet" href="../style/ads.css">
+  <script src="../javascript/site-tags.js" defer></script>
+  <script type="application/ld+json">{schema(recipe)}</script>
+</head>
+<body data-ads-page="recipe">
+  <header class="sub-header">
+    <nav class="navbar" aria-label="التنقل الرئيسي">
+      <a class="logo" href="../index.html"><img src="../icons/logo kozina.webp" alt="كوزينة DZ" class="logo-img"><span class="logo-title">المطبخ الجزائري</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../pages/algerien.html">طبخ جزائري</a></li>
+        <li><a href="../pages/salads.html">السلطات</a></li>
+        <li><a href="../pages/diet.html">حميات غذائية</a></li>
+        <li><a href="../pages/traditional-desserts.html">حلويات تقليدية</a></li>
+        <li><a href="../pages/modern-desserts.html">حلويات عصرية</a></li>
+        <li><a href="../pages/about.html">من نحن</a></li>
+        <li><a href="../pages/contact.html">اتصل بنا</a></li>
+      </ul>
+      <button class="burger" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </nav>
+    <div class="page-title"><h1>{title}</h1><p>وصفة جزائرية من كوزينة DZ</p></div>
+  </header>
+  <div class="top-bar">
+    <div class="search-container"><label class="sr-only" for="search-input">بحث</label><input type="search" id="search-input" placeholder="ابحث عن وصفة / مقادير، عنوان، ناشر..." aria-label="بحث"><i class="fas fa-search"></i></div>
+    <a href="https://forms.gle/DkJgvCXinp5bcagM7" target="_blank" rel="noopener noreferrer" class="btn-submit"><i class="fas fa-utensils"></i> نشر- إضافة وصفة</a>
+  </div>
+  <main class="recipe-page">
+    <article class="recipe" itemscope itemtype="https://schema.org/Recipe">
+      <header class="recipe-header"><h2 itemprop="name">{title}</h2><p class="recipe-meta">نشر: {esc(recipe.get('author') or 'كوزينة DZ')} · {esc(recipe.get('date'))}</p></header>
+      <figure class="recipe-media"><img src="{image}" alt="{title}" itemprop="image" width="800" height="500"></figure>
+      <section class="recipe-facts" aria-label="معلومات الوصفة">{facts_html}</section>
+      <div class="recipe-layout">
+        <div class="recipe-primary">
+          <section class="recipe-description"><h2>عن الوصفة</h2><p itemprop="description">{description}</p></section>
+          {ad_block('6118497380', 'in-article', 'fluid', layout='in-article')}
+          <section class="recipe-method"><h2>طريقة التحضير</h2><ol class="recipe-steps" itemprop="recipeInstructions">{method}</ol></section>
+          {ad_block('7319898418', 'in-article', 'fluid', layout='in-article')}
+          {video}
+        </div>
+        <aside class="recipe-sidebar">
+          <section class="recipe-ingredients"><h2>المقادير <small>ضع علامة أمام ما جهزته</small></h2><ul class="recipe-ingredient-list">{ingredients}</ul></section>
+          <section class="share-box" aria-labelledby="share-title"><h2 id="share-title">شارك الوصفة</h2><div class="share-actions"><button type="button" data-share="native">مشاركة</button><button type="button" data-share="whatsapp">واتساب</button><button type="button" data-share="facebook">فيسبوك</button><button type="button" data-share="telegram">تلغرام</button><button type="button" data-share="copy">نسخ الرابط</button></div></section>
+        </aside>
+      </div>
+      <section class="related-recipes"><h2>وصفات مشابهة</h2><div class="related-recipes-grid">{related_html}</div></section>
+      <p class="recipe-back"><a class="back-link" href="../index.html">العودة إلى الوصفات</a></p>
+    </article>
+  </main>
+  {ad_block('5508509362', 'display', responsive=True)}
+  <footer class="site-footer"><div class="footer-container"><div class="footer-col footer-brand"><img src="../icons/logo kozina.webp" alt="كوزينة DZ" class="footer-logo"><h3>مطبخ الجزائر</h3><p>موقع يقدم أشهى الوصفات الجزائرية التقليدية والعصرية، مع خيارات صحية تلائم جميع الأذواق.</p></div><div class="footer-col"><h3>روابط سريعة</h3><ul><li><a href="../index.html">الرئيسية</a></li><li><a href="../pages/about.html">من نحن</a></li><li><a href="../pages/contact.html">اتصل بنا</a></li><li><a href="../pages/privacy.html">سياسة الخصوصية</a></li></ul></div></div><div class="copyright"><p>© 2026 كوزينة DZ. جميع الحقوق محفوظة.</p></div></footer>
+  <script src="../javascript/commun.js"></script>
+  <script src="../javascript/video-utils.js"></script>
+  <script src="../javascript/share.js"></script>
+</body>
+</html>
+'''
+
 recipes = []
 for path in sorted(DATA_DIR.glob('*.json')):
     recipes.extend(json.loads(path.read_text(encoding='utf-8')))
+
+
+for recipe in recipes:
+    explicit = recipe.get('relatedSlugs') or []
+    matches = [item for item in recipes if item['slug'] in explicit and item['slug'] != recipe['slug']]
+    if not matches:
+        source_names = {ingredient_name(item) for item in recipe.get('ingredients', []) if ingredient_name(item)}
+        candidates = []
+        for item in recipes:
+            if item['slug'] == recipe['slug']:
+                continue
+            same_category = item.get('collection') == recipe.get('collection')
+            target_names = {ingredient_name(value) for value in item.get('ingredients', []) if ingredient_name(value)}
+            overlap = len(source_names & target_names)
+            if same_category or overlap:
+                candidates.append((overlap + (3 if same_category else 0), item))
+        matches = [item for _, item in sorted(candidates, key=lambda pair: pair[0], reverse=True)[:3]]
+    recipe['_relatedRecipes'] = matches[:3]
+
 
 for recipe in recipes:
     (OUT_DIR / f"{recipe['slug']}.html").write_text(render(recipe), encoding='utf-8')

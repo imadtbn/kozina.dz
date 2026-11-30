@@ -13,7 +13,14 @@ for(const file of dataFiles){
  for(const r of rows){count++;const label=r.slug||r.title||r.id||file;
   for(const key of ['id','title','image','ingredients','method','description','date','steps','slug'])if(r[key]===undefined||r[key]===null||r[key]==='')fail.push(label+': missing '+key);
   if(!Array.isArray(r.ingredients)||!r.ingredients.length)fail.push(label+': ingredients must be a non-empty array');
+  else r.ingredients.forEach((item,index)=>{if(!item||typeof item!=='object'||typeof item.name!=='string'||!item.name.trim())fail.push(label+': ingredient '+(index+1)+' must use the normalized object shape');});
   if(!Array.isArray(r.steps)||!r.steps.length)fail.push(label+': steps must be a non-empty array');
+  else r.steps.forEach((item,index)=>{if(!item||typeof item!=='object'||typeof item.text!=='string'||!item.text.trim()||item.order!==index+1)fail.push(label+': step '+(index+1)+' must use the normalized object shape and order');});
+  for(const key of ['prepTimeMinutes','cookTimeMinutes','servings','difficulty','relatedSlugs','collection'])if(!(key in r))fail.push(label+': missing recipe metadata field '+key);
+  for(const key of ['prepTimeMinutes','cookTimeMinutes','servings'])if(r[key]!==null&&(!Number.isFinite(r[key])||r[key]<=0))fail.push(label+': '+key+' must be a positive number or null');
+  if(r.difficulty!==null&&!['easy','medium','hard'].includes(r.difficulty))fail.push(label+': invalid difficulty');
+  if(!Array.isArray(r.relatedSlugs))fail.push(label+': relatedSlugs must be an array');
+  if(typeof r.collection!=='string'||!r.collection.trim())fail.push(label+': collection is required');
   if(typeof r.method!=='string'||!r.method.trim())fail.push(label+': method must be text');
   if(r.slug){if(slugs.has(r.slug))fail.push('duplicate recipe slug '+r.slug);slugs.add(r.slug);if(!exists('recipes/'+r.slug+'.html'))fail.push(label+': recipe HTML page missing');}
   if(typeof r.image==='string'&&!/^https?:\/\//i.test(r.image)&&!exists(r.image))fail.push(label+': missing local image '+r.image);
@@ -37,7 +44,11 @@ for(const page of htmlFiles){
  if(/pagead\.googlesyndication\.com\/pagead\/js/i.test(h))fail.push(page+': AdSense library loaded outside central loader');
  if((h.match(/<section\b/gi)||[]).length!==(h.match(/<\/section>/gi)||[]).length)fail.push(page+': section tags are unbalanced');
  for(const m of h.matchAll(/\b(?:href|src|poster|action)=["']([^"']+)["']/gi)){const p=localPath(page,m[1].trim());if(p){checked++;if(!exists(p))fail.push(page+': missing local reference '+m[1]+' -> '+p);}}
- if(page.startsWith('recipes/')&&page!=='recipes/recipe.html'&&!/application\/ld\+json/i.test(h))fail.push(page+': Recipe structured data missing');
+ if(page.startsWith('recipes/')&&page!=='recipes/recipe.html'){
+  if(!/application\/ld\+json/i.test(h))fail.push(page+': Recipe structured data missing');
+  if(!/class="recipe-facts"/.test(h))fail.push(page+': recipe facts block missing');
+  if(!/class="related-recipes"/.test(h))fail.push(page+': related recipes block missing');
+}
 }
 const sitemap=read('sitemap.xml'),urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m=>m[1].trim());
 if(!urls.length)fail.push('sitemap.xml has no loc entries');

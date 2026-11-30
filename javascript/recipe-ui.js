@@ -45,9 +45,28 @@
     return image;
   }
 
+  function ingredientName(item) { return typeof item === 'string' ? item : (item && item.name) || ''; }
+
+  function ingredientLabel(item) {
+    if (typeof item === 'string') return item;
+    if (!item) return '';
+    return [item.quantity, item.unit, item.name].filter(Boolean).join(' ') + (item.note ? ' (' + item.note + ')' : '');
+  }
+
   function recipeText(recipe) {
-    const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients.join('، ') : recipe.ingredients;
-    return [recipe.title, ingredients, recipe.description, recipe.author, recipe.badge, recipe.category].join(' ');
+    const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients.map(ingredientLabel).join('، ') : recipe.ingredients;
+    const steps = Array.isArray(recipe.steps) ? recipe.steps.map((step) => typeof step === 'string' ? step : step.text).join(' ') : recipe.method;
+    return [recipe.title, ingredients, steps, recipe.description, recipe.author, recipe.badge, recipe.category, recipe.difficulty].join(' ');
+  }
+
+  function recipeFacts(recipe) {
+    const difficulty = { easy: 'سهلة', medium: 'متوسطة', hard: 'صعبة' }[recipe.difficulty] || 'غير محددة';
+    return [
+      recipe.prepTimeMinutes ? 'تحضير ' + recipe.prepTimeMinutes + ' د' : '',
+      recipe.cookTimeMinutes ? 'طهي ' + recipe.cookTimeMinutes + ' د' : '',
+      recipe.servings ? recipe.servings + ' حصص' : '',
+      difficulty !== 'غير محددة' ? difficulty : ''
+    ].filter(Boolean).join(' · ');
   }
 
   function createCard(recipe, options) {
@@ -66,8 +85,10 @@
 
     const content = makeElement('div', 'card-content');
     content.appendChild(makeElement('h3', '', recipe.title));
-    const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients.join('، ') : (recipe.ingredients || '');
+    const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients.map(ingredientLabel).join('، ') : (recipe.ingredients || '');
     content.appendChild(makeElement('p', 'ingredients', `مقادير: ${ingredients}`));
+    const facts = recipeFacts(recipe);
+    if (facts) content.appendChild(makeElement('p', 'recipe-card-facts', facts));
 
     const footer = makeElement('div', 'card-footer');
     const date = makeElement('span', 'date');
@@ -113,6 +134,8 @@
     header.lastChild.id = 'modal-recipe-title';
     header.appendChild(makeElement('p', 'modal-meta', `نشر: ${recipe.author || 'كوزينة DZ'} · ${recipe.date || ''}`));
     body.appendChild(header);
+    const facts = recipeFacts(recipe);
+    if (facts) body.appendChild(makeElement('p', 'modal-recipe-facts', facts));
 
     const image = createImage(recipe.image, recipe.title, 'modal-recipe-image');
     body.appendChild(image);
@@ -127,7 +150,7 @@
       const ingredientBox = makeElement('section', 'modal-ingredients');
       ingredientBox.appendChild(makeElement('h3', '', 'أهم المقادير'));
       const list = makeElement('ul', 'ingredients-list');
-      ingredients.slice(0, 6).forEach((item) => list.appendChild(makeElement('li', '', item)));
+      ingredients.slice(0, 6).forEach((item) => list.appendChild(makeElement('li', '', ingredientLabel(item))));
       ingredientBox.appendChild(list);
       if (ingredients.length > 6) ingredientBox.appendChild(makeElement('p', 'modal-more-note', `و ${ingredients.length - 6} مقادير أخرى في الصفحة الكاملة`));
       body.appendChild(ingredientBox);
@@ -153,5 +176,9 @@
     renderModal,
     normalizeText,
     safeUrl,
+    ingredientName,
+    ingredientLabel,
+    recipeText,
+    recipeFacts,
   };
 })();
