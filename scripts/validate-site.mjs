@@ -48,6 +48,16 @@ for(const page of htmlFiles){
   if(!/application\/ld\+json/i.test(h))fail.push(page+': Recipe structured data missing');
   if(!/class="recipe-facts"/.test(h))fail.push(page+': recipe facts block missing');
   if(!/class="related-recipes"/.test(h))fail.push(page+': related recipes block missing');
+
+  const recipeBlocks=[...h.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  let recipeData=null;
+  for(const block of recipeBlocks){try{const data=JSON.parse(block[1]);if(data['@type']==='Recipe')recipeData=data;}catch(e){fail.push(page+': invalid recipe JSON-LD: '+e.message);}}
+  if(!recipeData)fail.push(page+': Recipe JSON-LD object missing');
+  else{
+   if(!Array.isArray(recipeData.image)||!recipeData.image.every(x=>/^https:\/\//i.test(x)))fail.push(page+': Recipe images must be absolute HTTPS URLs');
+   if(!Array.isArray(recipeData.recipeIngredient)||!recipeData.recipeIngredient.every(x=>typeof x==='string'))fail.push(page+': recipeIngredient must be an array of strings');
+   if(!Array.isArray(recipeData.recipeInstructions)||!recipeData.recipeInstructions.every(x=>x['@type']==='HowToStep'&&typeof x.text==='string'))fail.push(page+': recipeInstructions must contain HowToStep objects');
+  }
 }
 }
 const sitemap=read('sitemap.xml'),urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m=>m[1].trim());
