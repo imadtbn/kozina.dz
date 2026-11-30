@@ -49,7 +49,9 @@
         const links = {
           whatsapp: `https://wa.me/?text=${encodedText}%20${encodedUrl}`,
           facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-          telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,\n          x: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,\n          pinterest: `https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&media=${encodeURIComponent(data.image)}&description=${encodedText}`,
+          telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
+          x: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,
+          pinterest: `https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&media=${encodeURIComponent(data.image)}&description=${encodedText}`,
         };
         if (links[network]) openShare(links[network]);
       });
