@@ -87,7 +87,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "diet"
   },
   {
     "id": 2,
@@ -177,7 +178,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "diet"
   },
   {
     "id": 3,
@@ -260,7 +262,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "diet"
   },
   {
     "id": 4,
@@ -343,7 +346,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "diet"
   },
   {
     "id": 5,
@@ -426,7 +430,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "diet"
   },
   {
     "id": 6,
@@ -509,6 +514,7 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "diet"
   }
 ]
