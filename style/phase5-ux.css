@@ -34,3 +34,8 @@ button,a,input,select{touch-action:manipulation}:focus-visible{outline:3px solid
 .seasonal-section{background:linear-gradient(180deg,#fffaf1,rgba(255,250,241,0))}
 .seasonal-section .section-header h2 i{color:var(--kz-orange)}
 @media(max-width:600px){.favorite-toggle{width:40px;height:40px}.recipe-card-title{font-size:1rem}.recipe-favorite-toggle{margin:.25rem 0 .5rem}}
+
+.seasonal-filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.25rem}
+.season-filter{min-height:40px;padding:.45rem 1rem;border:1px solid var(--kz-line);border-radius:999px;background:#fff;color:var(--kz-ink);font:inherit;cursor:pointer}
+.season-filter.is-active,.season-filter:hover{border-color:var(--kz-orange);background:#fff0df;color:#914b1c}
+.season-filter:focus-visible{outline:3px solid #267a54;outline-offset:2px}
