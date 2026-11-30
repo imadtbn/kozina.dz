@@ -19,7 +19,7 @@ const seasonal = recipes.filter(recipe => recipe.season || recipe.occasion);
 if (!seasonal.length) fail('No seasonal or occasion metadata found');
 else pass('Seasonal metadata exists for ' + seasonal.length + ' recipes');
 
-for (const file of ['javascript/analytics.js','javascript/favorites.js','javascript/collection-pages.js','pages/favorites.html','pages/seasonal.html','lighthouserc.json','.github/workflows/lighthouse.yml','docs/content-calendar.md','docs/search-console-playbook.md']) {
+for (const file of ['javascript/analytics.js','javascript/favorites.js','javascript/collection-pages.js','pages/favorites.html','pages/seasonal.html','lighthouserc.json','.github/workflows/lighthouse.yml','docs/content-calendar.md','docs/search-console-playbook.md','docs/analytics-events.md']) {
   if (!fs.existsSync(path.join(root,file))) fail('Missing growth asset: ' + file);
 }
 if (!process.exitCode) pass('Growth assets and operating guides exist');
