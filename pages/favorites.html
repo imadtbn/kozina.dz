@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>وصفاتي المفضلة | كوزينة DZ</title>
+  <meta name="description" content="اجمع وصفاتك الجزائرية المفضلة في مكان واحد على جهازك.">
+  <link rel="stylesheet" href="../style/style-main.css">
+  <link rel="stylesheet" href="../style/commun-recipes-pages.css">
+</head>
+<body>
+<header class="sub-header">
+  <nav class="navbar" aria-label="التنقل الرئيسي">
+    <a class="logo" href="../index.html"><img src="../icons/logo kozina.webp" alt="كوزينة DZ" class="logo-img"><span class="logo-title">المطبخ الجزائري</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">الرئيسية</a></li><li><a href="algerien.html">طبخ جزائري</a></li><li><a href="salads.html">السلطات</a></li><li><a href="diet.html">حميات غذائية</a></li><li><a href="traditional-desserts.html">حلويات تقليدية</a></li><li><a href="modern-desserts.html">حلويات عصرية</a></li><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+    <button class="burger" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+  </nav>
+  <div class="page-title"><h1>وصفاتي المفضلة</h1><p>وصفات احتفظت بها للعودة إليها لاحقاً</p></div>
+</header>
+<nav class="breadcrumb" aria-label="مسار التنقل"><ol><li><a href="../index.html">الرئيسية</a></li><li aria-current="page">المفضلة</li></ol></nav>
+<main class="collection-page" data-collection-kind="favorites">
+  <section class="section">
+    <div class="section-header"><h2>قائمتي <span class="badge-section"><span data-favorite-count>0</span> وصفة</span></h2><a class="view-all" href="../index.html">اكتشف وصفات أخرى</a></div>
+    <div class="cards-grid" id="favorites-grid" aria-live="polite"></div>
+    <p class="collection-empty" data-empty-state hidden>لم تضف وصفات إلى المفضلة بعد. اضغط على رمز القلب في أي بطاقة وصفة لحفظها هنا.</p>
+  </section>
+</main>
+<div id="recipeModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="تفاصيل الوصفة"><div class="modal-content"><button class="close-modal" type="button" aria-label="إغلاق الوصفة">×</button><div class="modal-body"></div></div></div>
+<footer class="site-footer"><p>© 2026 كوزينة DZ</p><a href="../sitemap.html">خريطة الموقع</a></footer>
+<script src="../javascript/recipe-ui.js"></script>
+<script src="../javascript/commun.js"></script>
+<script src="../javascript/collection-pages.js"></script>
+</body>
+</html>
