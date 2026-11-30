@@ -9,6 +9,8 @@ LISTING_PAGES = {
     'diet',
     'traditional-desserts',
     'modern-desserts',
+    'favorites',
+    'seasonal',
 }
 
 ADS = {
@@ -148,7 +150,34 @@ def add_shared_assets(text: str, path: Path) -> str:
         text = text.replace('</head>', f'  <link rel="stylesheet" href="{phase_css}">\n</head>', 1)
     if loader not in text:
         text = text.replace('</head>', f'  <script src="{loader}" defer></script>\n</head>', 1)
+    for script in ('analytics.js', 'favorites.js'):
+        src = f'{prefix}javascript/{script}'
+        if src not in text:
+            text = text.replace('</head>', f'  <script src="{src}" defer></script>\n</head>', 1)
     return text
+
+
+
+def add_growth_navigation(text: str, path: Path) -> str:
+    if 'data-growth-favorites-link' in text:
+        return text
+    if path.parent.name == 'recipes':
+        favorites_href = '../pages/favorites.html'
+        seasonal_href = '../pages/seasonal.html'
+    elif path.parent.name == 'pages':
+        favorites_href = 'favorites.html'
+        seasonal_href = 'seasonal.html'
+    else:
+        favorites_href = 'pages/favorites.html'
+        seasonal_href = 'pages/seasonal.html'
+    nav = re.search(r'<ul class="nav-links"[^>]*>', text, flags=re.IGNORECASE)
+    if not nav:
+        return text
+    links = (
+        f'<li><a href="{favorites_href}" data-growth-favorites-link><i class="fas fa-heart" aria-hidden="true"></i> المفضلة</a></li>'
+        f'<li><a href="{seasonal_href}" data-seasonal-link="all">وصفات الموسم</a></li>'
+    )
+    return text[:nav.end()] + '\\n                ' + links + text[nav.end():]
 
 
 def insert_before_footer(text: str, blocks: list[str]) -> str:
@@ -220,6 +249,11 @@ def add_recipe_engagement(text: str, path: Path) -> str:
                 '<p class="rating-feedback" aria-live="polite">لم تقيّم هذه الوصفة بعد.</p></section>'
             )
             text = text[:ingredients.end()] + '\n          ' + panel + text[ingredients.end():]
+    if 'data-favorite' not in text:
+        recipe_header = re.search(r'<header class="recipe-header">', text, flags=re.IGNORECASE)
+        if recipe_header:
+            button = f'<button type="button" class="favorite-toggle recipe-favorite-toggle" data-favorite data-recipe-slug="{slug}" data-recipe-title="الوصفة" aria-pressed="false" aria-label="أضف الوصفة إلى المفضلة">♡</button>'
+            text = text[:recipe_header.end()] + button + text[recipe_header.end():]
     if 'data-share="print"' not in text:
         text = text.replace(
             '<button type="button" data-share="copy">نسخ الرابط</button>',
@@ -235,6 +269,7 @@ def patch(path: Path) -> None:
     text = remove_legacy_tags(text)
     text = add_body_metadata(text, kind)
     text = add_shared_assets(text, path)
+    text = add_growth_navigation(text, path)
     text = add_ad_layout(text, kind)
     if kind == 'recipe':
         text = add_recipe_engagement(text, path)
