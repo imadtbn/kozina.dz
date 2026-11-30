@@ -150,6 +150,9 @@ def add_shared_assets(text: str, path: Path) -> str:
         text = text.replace('</head>', f'  <link rel="stylesheet" href="{phase_css}">\n</head>', 1)
     if loader not in text:
         text = text.replace('</head>', f'  <script src="{loader}" defer></script>\n</head>', 1)
+    for hint in ('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'):
+        if hint not in text:
+            text = text.replace('</head>', f'  {hint}\n</head>', 1)
     for script in ('analytics.js', 'favorites.js'):
         src = f'{prefix}javascript/{script}'
         if src not in text:
@@ -249,6 +252,8 @@ def add_recipe_engagement(text: str, path: Path) -> str:
                 '<p class="rating-feedback" aria-live="polite">لم تقيّم هذه الوصفة بعد.</p></section>'
             )
             text = text[:ingredients.end()] + '\n          ' + panel + text[ingredients.end():]
+    text = re.sub(r'(<img\\b(?=[^>]*class="[^"]*"))', r'\\1', text, count=0) if False else text
+    text = re.sub(r'(<figure class="recipe-media">\\s*<img\\b)(?![^>]*fetchpriority=)', r'\\1 fetchpriority="high" decoding="async"', text, count=1, flags=re.IGNORECASE)
     if 'data-favorite' not in text:
         recipe_header = re.search(r'<header class="recipe-header">', text, flags=re.IGNORECASE)
         if recipe_header:
