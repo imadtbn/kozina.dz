@@ -261,6 +261,9 @@ def schema(recipe: dict) -> str:
         data['totalTime'] = f'PT{int(prep + cook)}M'
     if recipe.get('servings'):
         data['recipeYield'] = str(recipe['servings'])
+    keywords = [value for value in [recipe.get('badge'), recipe.get('region'), recipe.get('occasion'), recipe.get('season')] if value]
+    if keywords:
+        data['keywords'] = ', '.join(keywords)
     if recipe.get('sources'):
         data['isBasedOn'] = [source.get('url') for source in recipe['sources'] if source.get('url')]
     if recipe.get('video'):
