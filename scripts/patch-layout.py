@@ -219,7 +219,7 @@ def add_recipe_engagement(text: str, path: Path) -> str:
                 f'<div class="rating-stars" role="group" aria-label="اختر تقييماً من نجمة إلى خمس نجوم">{stars}</div>'
                 '<p class="rating-feedback" aria-live="polite">لم تقيّم هذه الوصفة بعد.</p></section>'
             )
-            text = text[:ingredients.end()] + '\\n          ' + panel + text[ingredients.end():]
+            text = text[:ingredients.end()] + '\n          ' + panel + text[ingredients.end():]
     if 'data-share="print"' not in text:
         text = text.replace(
             '<button type="button" data-share="copy">نسخ الرابط</button>',
