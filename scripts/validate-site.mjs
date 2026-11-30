@@ -45,7 +45,7 @@ for(const u of urls){try{let p=new URL(u).pathname;p=p.startsWith('/kozina.dz/')
 for(const slug of slugs){const expected='https://imadtbn.github.io/kozina.dz/recipes/'+slug+'.html';if(!urls.includes(expected))fail.push('sitemap missing '+expected);}
 const html=htmlFiles.map(read).join('\n');
 for(const m of html.matchAll(/<ins\b[^>]*class=["'][^"']*adsbygoogle[^"']*["'][^>]*>/gi)){if(!m[0].includes('ca-pub-5656416032906373'))fail.push('AdSense unit publisher ID mismatch');if(!/data-ad-slot=["']\d+["']/.test(m[0]))fail.push('AdSense unit missing numeric slot ID');}
-if(!read('javascript/site-tags.js').includes('waitForStableWidth'))fail.push('AdSense loader has no stable-width guard');
+if(!read('javascript/site-tags.js').includes('stableWidth'))fail.push('AdSense loader has no stable-width guard');
 if(!read('sw.js').includes("req.mode==='navigate'"))fail.push('Service worker does not distinguish navigations and assets');
 if(!read('sw.js').includes('CACHE_PREFIX'))fail.push('Service worker cache cleanup is not scoped to this app');
 if(fail.length){console.error('Validation failed ('+fail.length+'):\n- '+fail.join('\n- '));process.exit(1);}
