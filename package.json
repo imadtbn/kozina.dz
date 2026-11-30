@@ -1,10 +1,12 @@
 {
   "name": "kozina-dz-site",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "validate": "node scripts/validate-site.mjs",
+    "test:links": "node scripts/check-local-links.mjs",
+    "test": "npm run validate && npm run test:links",
     "build:recipes": "python3 scripts/build-recipes.py && python3 scripts/patch-layout.py"
   }
 }

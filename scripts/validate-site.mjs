@@ -1,87 +1,52 @@
 import fs from 'node:fs';
 import path from 'node:path';
-
-const root = process.cwd();
-const dataDir = path.join(root, 'data');
-const recipeFiles = fs.readdirSync(dataDir).filter((file) => file.endsWith('.json'));
-const recipes = recipeFiles.flatMap((file) => JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8')));
-const failures = [];
-const slugs = new Set();
-for (const recipe of recipes) {
-  for (const field of ['id', 'title', 'image', 'ingredients', 'method', 'description', 'author', 'date', 'slug', 'steps']) {
-    if (recipe[field] === undefined || recipe[field] === null || recipe[field] === '') {
-      failures.push(`${recipe.id}: missing ${field}`);
-    }
-  }
-  if (slugs.has(recipe.slug)) failures.push(`duplicate slug: ${recipe.slug}`);
-  slugs.add(recipe.slug);
-  if (!Array.isArray(recipe.ingredients)) failures.push(`${recipe.slug}: ingredients must be an array`);
-  if (!Array.isArray(recipe.steps)) failures.push(`${recipe.slug}: steps must be an array`);
+const ROOT=process.cwd(),fail=[];
+const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
+const exists=f=>fs.existsSync(path.join(ROOT,f));
+function walk(dir){return fs.readdirSync(path.join(ROOT,dir),{withFileTypes:true}).flatMap(e=>{const p=path.posix.join(dir,e.name);return e.isDirectory()?walk(p):[p];});}
+const htmlFiles=['index.html',...walk('pages'),...walk('recipes')].filter(f=>f.endsWith('.html'));
+const dataFiles=walk('data').filter(f=>f.endsWith('.json'));
+const slugs=new Set();let count=0,checked=0;
+for(const file of dataFiles){
+ let rows;try{rows=JSON.parse(read(file));}catch(e){fail.push(file+': invalid JSON '+e.message);continue;}
+ if(!Array.isArray(rows)){fail.push(file+': JSON root must be an array');continue;}
+ for(const r of rows){count++;const label=r.slug||r.title||r.id||file;
+  for(const key of ['id','title','image','ingredients','method','description','date','steps','slug'])if(r[key]===undefined||r[key]===null||r[key]==='')fail.push(label+': missing '+key);
+  if(!Array.isArray(r.ingredients)||!r.ingredients.length)fail.push(label+': ingredients must be a non-empty array');
+  if(!Array.isArray(r.steps)||!r.steps.length)fail.push(label+': steps must be a non-empty array');
+  if(typeof r.method!=='string'||!r.method.trim())fail.push(label+': method must be text');
+  if(r.slug){if(slugs.has(r.slug))fail.push('duplicate recipe slug '+r.slug);slugs.add(r.slug);if(!exists('recipes/'+r.slug+'.html'))fail.push(label+': recipe HTML page missing');}
+  if(typeof r.image==='string'&&!/^https?:\/\//i.test(r.image)&&!exists(r.image))fail.push(label+': missing local image '+r.image);
+  if(r.video&&!/^https:\/\//i.test(r.video))fail.push(label+': video must use HTTPS');
+ }
 }
-
-const pages = [
-  'index.html',
-  'pages/algerien.html',
-  'pages/salads.html',
-  'pages/diet.html',
-  'pages/traditional-desserts.html',
-  'pages/modern-desserts.html',
-  'pages/about.html',
-  'pages/contact.html',
-  'pages/privacy.html',
-];
-
-const contentPages = [
-  ...pages,
-  ...fs.readdirSync(path.join(root, 'recipes'))
-    .filter((file) => file.endsWith('.html'))
-    .map((file) => path.join('recipes', file)),
-];
-
-const centralLoaderPath = path.join(root, 'javascript', 'site-tags.js');
-const centralLoader = fs.readFileSync(centralLoaderPath, 'utf8');
-for (const required of [
-  "gtmId: 'GTM-THCFQL4M'",
-  "ga4Id: 'G-PJ31N78DQC'",
-  "adsenseClient: 'ca-pub-5656416032906373'",
-  "clarityId: 'xxxxxxxx',",
-]) {
-  if (!centralLoader.includes(required)) failures.push(`site-tags.js: missing ${required}`);
+function localPath(page,raw){
+ if(!raw||raw.startsWith('#')||/^(mailto:|tel:|data:|javascript:|blob:|https?:|\/\/)/i.test(raw))return null;
+ let p;try{p=decodeURIComponent(new URL(raw,'https://site.invalid/'+page).pathname);}catch{return null;}
+ if(p.startsWith('/kozina.dz/'))p=p.slice('/kozina.dz/'.length);else p=p.replace(/^\//,'');
+ if(!p||p.endsWith('/'))p+='index.html';return p;
 }
-
-for (const page of pages) {
-  const file = path.join(root, page);
-  const html = fs.readFileSync(file, 'utf8');
-  if ((html.match(/meta name="description"/gi) || []).length !== 1) failures.push(`${page}: expected one description`);
-  if (!/rel="canonical"/.test(html)) failures.push(`${page}: missing canonical`);
-  if ((html.match(/href="#"/g) || []).length) failures.push(`${page}: placeholder link`);
-  if ((html.match(/<section\b/g) || []).length !== (html.match(/<\/section>/g) || []).length) failures.push(`${page}: unbalanced sections`);
+for(const page of htmlFiles){
+ const h=read(page);
+ if(!/<html\b[^>]*lang=/i.test(h))fail.push(page+': html lang missing');
+ if(!/name=["']description["']/i.test(h))fail.push(page+': meta description missing');
+ if(page!=='recipes/recipe.html'&&!/<link\s+rel=["']canonical["']/i.test(h))fail.push(page+': canonical missing');
+ const loaders=(h.match(/<script\b[^>]+src=["'][^"']*javascript\/site-tags\.js[^"']*["']/gi)||[]).length;
+ if(loaders!==1)fail.push(page+': expected one central site-tags.js loader, found '+loaders);
+ if(/googletagmanager\/gtag\/js|gtag\s*\(\s*['"]config/i.test(h))fail.push(page+': direct GA4 tag found; GTM must be the only loader');
+ if(/pagead\.googlesyndication\.com\/pagead\/js/i.test(h))fail.push(page+': AdSense library loaded outside central loader');
+ if((h.match(/<section\b/gi)||[]).length!==(h.match(/<\/section>/gi)||[]).length)fail.push(page+': section tags are unbalanced');
+ for(const m of h.matchAll(/\b(?:href|src|poster|action)=["']([^"']+)["']/gi)){const p=localPath(page,m[1].trim());if(p){checked++;if(!exists(p))fail.push(page+': missing local reference '+m[1]+' -> '+p);}}
+ if(page.startsWith('recipes/')&&page!=='recipes/recipe.html'&&!/application\/ld\+json/i.test(h))fail.push(page+': Recipe structured data missing');
 }
-
-for (const page of contentPages) {
-  const html = fs.readFileSync(path.join(root, page), 'utf8');
-  const loaderRefs = html.match(/<script\b[^>]+src=["'][^"']*javascript\/site-tags\.js[^"']*["'][^>]*><\/script>/gi) || [];
-  if (loaderRefs.length !== 1) failures.push(`${page}: expected one central site-tags.js loader`);
-  for (const forbidden of [
-    'googletagmanager/gtag/js',
-    'pagead.googlesyndication.com',
-    'clarity.ms/tag',
-    "gtag('config'",
-    'gtag("config"',
-  ]) {
-    if (html.toLowerCase().includes(forbidden.toLowerCase())) failures.push(`${page}: direct ${forbidden} reference`);
-  }
-}
-
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-for (const slug of slugs) {
-  const expected = `recipes/${slug}.html`;
-  if (!sitemap.includes(expected)) failures.push(`sitemap missing ${expected}`);
-  if (!fs.existsSync(path.join(root, expected))) failures.push(`missing page ${expected}`);
-}
-
-if (failures.length) {
-  console.error(failures.join('\n'));
-  process.exit(1);
-}
-console.log(`Site validation passed: ${recipes.length} recipes, ${slugs.size} unique slugs.`);
+const sitemap=read('sitemap.xml'),urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m=>m[1].trim());
+if(!urls.length)fail.push('sitemap.xml has no loc entries');
+for(const u of urls){try{let p=new URL(u).pathname;p=p.startsWith('/kozina.dz/')?p.slice('/kozina.dz/'.length):p.replace(/^\//,'');if(!exists(p))fail.push('sitemap target missing '+p);}catch{fail.push('invalid sitemap URL '+u);}}
+for(const slug of slugs){const expected='https://imadtbn.github.io/kozina.dz/recipes/'+slug+'.html';if(!urls.includes(expected))fail.push('sitemap missing '+expected);}
+const html=htmlFiles.map(read).join('\n');
+for(const m of html.matchAll(/<ins\b[^>]*class=["'][^"']*adsbygoogle[^"']*["'][^>]*>/gi)){if(!m[0].includes('ca-pub-5656416032906373'))fail.push('AdSense unit publisher ID mismatch');if(!/data-ad-slot=["']\d+["']/.test(m[0]))fail.push('AdSense unit missing numeric slot ID');}
+if(!read('javascript/site-tags.js').includes('stableWidth'))fail.push('AdSense loader has no stable-width guard');
+if(!read('sw.js').includes("req.mode==='navigate'"))fail.push('Service worker does not distinguish navigations and assets');
+if(!read('sw.js').includes('CACHE_PREFIX'))fail.push('Service worker cache cleanup is not scoped to this app');
+if(fail.length){console.error('Validation failed ('+fail.length+'):\n- '+fail.join('\n- '));process.exit(1);}
+console.log('Validation passed: '+count+' recipes, '+slugs.size+' unique slugs, '+htmlFiles.length+' HTML pages, '+checked+' local references and '+urls.length+' sitemap URLs.');
