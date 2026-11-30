@@ -1,4 +1,5 @@
 name: Site quality
+# Static recipe pages are generated and committed by this workflow.
 
 on:
   push:
@@ -8,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: kozina-quality-${{ github.ref }}
@@ -21,6 +22,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -31,6 +34,18 @@ jobs:
           python-version: '3.x'
       - name: Generate static recipe pages
         run: npm run build:recipes
+      - name: Commit generated recipe pages to the pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          BRANCH_NAME: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recipes/*.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate updated static recipe pages"
+            git push origin "HEAD:${BRANCH_NAME}"
+          fi
       - name: Validate project data and HTML
         run: npm run validate
       - name: Check local links and assets
