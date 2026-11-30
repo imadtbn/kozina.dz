@@ -1,4 +1,5 @@
 name: Site quality
+# Static recipe pages are generated and committed by this workflow.
 
 on:
   push:
