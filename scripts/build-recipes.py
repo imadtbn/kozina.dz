@@ -187,7 +187,7 @@ def render(recipe: dict) -> str:
     <a href="https://forms.gle/DkJgvCXinp5bcagM7" target="_blank" rel="noopener noreferrer" class="btn-submit"><i class="fas fa-utensils" aria-hidden="true"></i> نشر- إضافة وصفة</a>
   </div>
   <main class="recipe-page">
-    <article class="recipe" itemscope itemtype="https://schema.org/Recipe">
+    <article class="recipe" data-recipe-slug="{esc(recipe['slug'])}" itemscope itemtype="https://schema.org/Recipe">
       <header class="recipe-header"><h2 itemprop="name">{title}</h2><p class="recipe-meta">نشر: {esc(recipe.get('author') or 'كوزينة DZ')} · {esc(recipe.get('date'))}</p>{context_html}</header>
       <figure class="recipe-media"><img src="{image}" alt="{title}" itemprop="image" width="800" height="500"></figure>
       <div class="recipe-layout">
@@ -201,7 +201,8 @@ def render(recipe: dict) -> str:
         </div>
         <aside class="recipe-sidebar">
           <section class="recipe-ingredients"><h2>المقادير</h2><ul itemprop="recipeIngredient">{ingredients}</ul></section>
-          <section class="share-box" aria-labelledby="share-title"><h2 id="share-title">شارك الوصفة</h2><div class="share-actions"><button type="button" data-share="native">مشاركة</button><button type="button" data-share="whatsapp">واتساب</button><button type="button" data-share="facebook">فيسبوك</button><button type="button" data-share="telegram">تلغرام</button><button type="button" data-share="copy">نسخ الرابط</button></div></section>
+          <section class="recipe-rating" aria-labelledby="rating-title" data-recipe-rating><h2 id="rating-title">قيّم هذه الوصفة</h2><p>رأيك يساعدنا على تحسين الوصفات. يُحفظ تقييمك على هذا الجهاز فقط.</p><div class="rating-stars" role="group" aria-label="اختر تقييماً من نجمة إلى خمس نجوم"><button type="button" class="rating-star" data-rating="1" aria-label="تقييم 1 من 5" aria-pressed="false">★</button><button type="button" class="rating-star" data-rating="2" aria-label="تقييم 2 من 5" aria-pressed="false">★</button><button type="button" class="rating-star" data-rating="3" aria-label="تقييم 3 من 5" aria-pressed="false">★</button><button type="button" class="rating-star" data-rating="4" aria-label="تقييم 4 من 5" aria-pressed="false">★</button><button type="button" class="rating-star" data-rating="5" aria-label="تقييم 5 من 5" aria-pressed="false">★</button></div><p class="rating-feedback" aria-live="polite">لم تقيّم هذه الوصفة بعد.</p></section>
+          <section class="share-box" aria-labelledby="share-title"><h2 id="share-title">شارك الوصفة</h2><div class="share-actions"><button type="button" data-share="native">مشاركة</button><button type="button" data-share="whatsapp">واتساب</button><button type="button" data-share="facebook">فيسبوك</button><button type="button" data-share="telegram">تلغرام</button><button type="button" data-share="copy">نسخ الرابط</button><button type="button" data-share="print"><i class="fas fa-print" aria-hidden="true"></i> طباعة الوصفة</button></div></section>
         </aside>
       </div>
       <p class="recipe-back"><a class="back-link" href="../index.html">العودة إلى الوصفات</a></p>
@@ -212,6 +213,7 @@ def render(recipe: dict) -> str:
   <script src="../javascript/commun.js"></script>
   <script src="../javascript/video-utils.js"></script>
   <script src="../javascript/share.js"></script>
+  <script src="../javascript/recipe-engagement.js" defer></script>
 </body>
 </html>
 '''
