@@ -38,14 +38,8 @@ document.addEventListener('DOMContentLoaded', async function () {
       if (!container) return;
       container.replaceChildren();
       allRecipes.filter(function (recipe) {
-        return recipe.sectionId === containerId && (!normalized || ui.normalizeText([
-          recipe.title,
-          recipe.description,
-          recipe.author,
-          recipe.badge,
-          ...(Array.isArray(recipe.ingredients) ? recipe.ingredients : [recipe.ingredients]),
-        ].join(' ')).includes(normalized));
-      }).slice(0, 3).forEach(function (recipe) {
+        return recipe.sectionId === containerId && (!normalized || ui.normalizeText(ui.recipeText(recipe)).includes(normalized));
+      }).slice(0, normalized ? 12 : 3).forEach(function (recipe) {
         container.appendChild(ui.createCard(recipe, { onOpen: openModal }));
       });
     });
