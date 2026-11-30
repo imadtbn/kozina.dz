@@ -25,6 +25,12 @@ def absolute_image_url(value: str) -> str:
     return f'https://imadtbn.github.io/kozina.dz/{value.lstrip("./")}'
 
 
+def social_image_url(value: str) -> str:
+    if value.lower().endswith('.svg'):
+        return 'https://imadtbn.github.io/kozina.dz/images/team-cooks.jpg'
+    return absolute_image_url(value)
+
+
 def steps(recipe: dict) -> list[str]:
     values = recipe.get('steps') or []
     if values:
@@ -119,7 +125,7 @@ def render(recipe: dict) -> str:
     title = esc(recipe['title'])
     description = esc(recipe.get('description'))
     image = esc(image_url(recipe['image']))
-    social_image = esc(absolute_image_url(recipe['image']))
+    social_image = esc(social_image_url(recipe['image']))
     canonical = f'https://imadtbn.github.io/kozina.dz/recipes/{esc(recipe["slug"])}.html'
     ingredients = ''.join(f'<li>{esc(item)}</li>' for item in recipe.get('ingredients', []))
     method = ''.join(f'<li>{esc(item)}</li>' for item in steps(recipe) if item)

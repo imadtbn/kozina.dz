@@ -37,6 +37,7 @@ def normalize_head(text,rel,recipe):
     title=html.unescape(re.sub(r'<[^>]+>','',tm.group(1)).strip()) if tm else SITE
     desc=meta_value(head,'name','description') or f'اكتشف وصفات المطبخ الجزائري على {SITE}.'
     url=canonical(rel); img=absolute(recipe['image']) if recipe and recipe.get('image') else DEFAULT_IMAGE
+    if img.lower().endswith('.svg'): img=DEFAULT_IMAGE
     typ='article' if recipe else 'website'
     for pattern in [
         r'<meta\b(?=[^>]*\bproperty\s*=\s*["\']og:[^"\']+["\'])[^>]*>',
