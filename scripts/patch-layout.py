@@ -143,6 +143,9 @@ def add_shared_assets(text: str, path: Path) -> str:
     loader = f'{prefix}javascript/site-tags.js'
     if css not in text:
         text = text.replace('</head>', f'  <link rel="stylesheet" href="{css}">\n</head>', 1)
+    phase_css = f'{prefix}style/phase5-ux.css'
+    if phase_css not in text:
+        text = text.replace('</head>', f'  <link rel="stylesheet" href="{phase_css}">\n</head>', 1)
     if loader not in text:
         text = text.replace('</head>', f'  <script src="{loader}" defer></script>\n</head>', 1)
     return text
@@ -196,6 +199,36 @@ def add_ad_layout(text: str, kind: str) -> str:
     return insert_before_footer(text, [ad_markup('info-fluid'), ad_markup('multiplex')])
 
 
+def add_recipe_engagement(text: str, path: Path) -> str:
+    slug = path.stem
+    article = re.search(r'<article class="recipe"([^>]*)>', text, flags=re.IGNORECASE)
+    if article and 'data-recipe-slug=' not in article.group(1):
+        attrs = article.group(1) + f' data-recipe-slug="{slug}"'
+        text = text[:article.start()] + '<article class="recipe"' + attrs + '>' + text[article.end():]
+    if 'data-recipe-rating' not in text:
+        ingredients = re.search(r'<section class="recipe-ingredients"[^>]*>.*?</section>', text, flags=re.IGNORECASE | re.DOTALL)
+        if ingredients:
+            stars = ''.join(
+                f'<button type="button" class="rating-star" data-rating="{value}" aria-label="تقييم {value} من 5" aria-pressed="false">★</button>'
+                for value in range(1, 6)
+            )
+            panel = (
+                '<section class="recipe-rating" aria-labelledby="rating-title" data-recipe-rating>'
+                '<h2 id="rating-title">قيّم هذه الوصفة</h2>'
+                '<p>رأيك يساعدنا على تحسين الوصفات. يُحفظ تقييمك على هذا الجهاز فقط.</p>'
+                f'<div class="rating-stars" role="group" aria-label="اختر تقييماً من نجمة إلى خمس نجوم">{stars}</div>'
+                '<p class="rating-feedback" aria-live="polite">لم تقيّم هذه الوصفة بعد.</p></section>'
+            )
+            text = text[:ingredients.end()] + '\n          ' + panel + text[ingredients.end():]
+    if 'data-share="print"' not in text:
+        text = text.replace(
+            '<button type="button" data-share="copy">نسخ الرابط</button>',
+            '<button type="button" data-share="copy">نسخ الرابط</button><button type="button" data-share="print"><i class="fas fa-print" aria-hidden="true"></i> طباعة الوصفة</button>',
+            1,
+        )
+    return text
+
+
 def patch(path: Path) -> None:
     text = path.read_text(encoding='utf-8')
     kind = page_type(path)
@@ -203,6 +236,11 @@ def patch(path: Path) -> None:
     text = add_body_metadata(text, kind)
     text = add_shared_assets(text, path)
     text = add_ad_layout(text, kind)
+    if kind == 'recipe':
+        text = add_recipe_engagement(text, path)
+        engagement = f'{prefix_for(path)}javascript/recipe-engagement.js'
+        if engagement not in text:
+            text = text.replace('</body>', f'  <script src="{engagement}" defer></script>\n</body>', 1)
     path.write_text(text, encoding='utf-8')
 
 

@@ -17,6 +17,7 @@
     buttons.forEach(function (button) {
       button.addEventListener('click', async function () {
         const network = button.dataset.share;
+        if (network === 'print') { window.print(); return; }
         if (network === 'native') {
           if (navigator.share) {
             try {

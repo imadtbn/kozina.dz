@@ -82,6 +82,8 @@
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', `عرض ملخص وصفة ${recipe.title}`);
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-controls', 'recipeModal');
 
     const imageBox = makeElement('div', 'card-image');
     imageBox.appendChild(createImage(recipe.image, recipe.title));
