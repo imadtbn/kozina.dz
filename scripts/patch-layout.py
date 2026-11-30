@@ -195,11 +195,20 @@ def insert_after_first_section(text: str, block: str) -> str:
     main = re.search(r'<main\b[^>]*>', text, flags=re.IGNORECASE)
     if not main:
         return text
-    section_end = text.find('</section>', main.end())
-    if section_end == -1:
-        return text
-    insert_at = section_end + len('</section>')
-    return text[:insert_at] + '\n' + block + text[insert_at:]
+    cursor = main.end()
+    while True:
+        section = re.search(r'<section\b[^>]*>', text[cursor:], flags=re.IGNORECASE)
+        if not section:
+            return text
+        start = cursor + section.start()
+        opening = section.group(0)
+        end = text.find('</section>', cursor + section.end())
+        if end == -1:
+            return text
+        if 'seasonal-section' not in opening:
+            insert_at = end + len('</section>')
+            return text[:insert_at] + '\n' + block + text[insert_at:]
+        cursor = end + len('</section>')
 
 
 def insert_after_cards_grid(text: str, block: str) -> str:
