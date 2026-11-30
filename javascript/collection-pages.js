@@ -6,8 +6,14 @@ document.addEventListener('DOMContentLoaded', async function () {
   const kind = root.dataset.collectionKind;
   const grid = root.querySelector('.cards-grid');
   const empty = root.querySelector('[data-empty-state]');
+  const filterHost = root.querySelector('[data-seasonal-filters]');
+  let selectedSeason = 'all';
   const modal = document.getElementById('recipeModal');
   const close = modal?.querySelector('.close-modal');
+  function getSeasonTags(recipe) {
+    const source = (recipe.season || '') + ' ' + (recipe.occasion || '');
+    return [['رمضان', /رمضان/], ['الأعياد والمناسبات', /عيد|المناسبات|الولائم/], ['الشتاء', /الشتاء/], ['الخريف', /الخريف/], ['طوال العام', /طوال العام/]].filter(([, pattern]) => pattern.test(source)).map(([label]) => label);
+  }
   const sources = ['algerien','salads','diet','traditional-desserts','modern-desserts'];
   try {
     const rows = await Promise.all(sources.map(async name => {
@@ -24,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       const saved = window.KozinaFavorites?.getAll() || [];
       const recipes = kind === 'favorites'
         ? all.filter(recipe => saved.includes(recipe.slug))
-        : all.filter(recipe => recipe.season || recipe.occasion);
+        : all.filter(recipe => (recipe.season || recipe.occasion) && (selectedSeason === 'all' || getSeasonTags(recipe).includes(selectedSeason)));
       grid.replaceChildren();
       recipes.forEach(recipe => grid.appendChild(ui.createCard(recipe, { onOpen: () => open(recipe) })));
       if (empty) empty.hidden = recipes.length > 0;
@@ -32,6 +38,18 @@ document.addEventListener('DOMContentLoaded', async function () {
         const count = root.querySelector('[data-favorite-count]');
         if (count) count.textContent = String(recipes.length);
       }
+    }
+    if (kind === 'seasonal' && filterHost) {
+      const labels = ['رمضان','الأعياد والمناسبات','الشتاء','الخريف','طوال العام'];
+      const available = labels.filter(label => all.some(recipe => getSeasonTags(recipe).includes(label)));
+      [['all','كل المواسم'], ...available.map(label => [label,label])].forEach(([value,label]) => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'season-filter' + (value === 'all' ? ' is-active' : '');
+        button.dataset.seasonFilter = value; button.textContent = label;
+        button.setAttribute('aria-pressed', String(value === 'all'));
+        button.addEventListener('click', () => { selectedSeason = value; filterHost.querySelectorAll('button').forEach(item => { const active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); }); render(); window.KozinaAnalytics?.track('season_filter', { season_group: value }); });
+        filterHost.appendChild(button);
+      });
     }
     render();
     window.addEventListener('kozina:favorites-change', render);
