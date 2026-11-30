@@ -7,17 +7,83 @@
     "badge": "تقليدي",
     "image": "https://static.webteb.net/images/content/ramadanrecipe_recipe_997_9717caeaee6-d274-4a2e-9d3b-8cde1c9646de.jpg",
     "ingredients": [
-      "كسكس (سميد)",
-      "لحم غنم",
-      "جزر",
-      "كوسة",
-      "حمص",
-      "بصل",
-      "طماطم",
-      "زيت زيتون",
-      "ملح",
-      "فلفل أسود",
-      "كركم"
+      {
+        "name": "كسكس (سميد)",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "لحم غنم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "جزر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "كوسة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "حمص",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 10
+      },
+      {
+        "name": "كركم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 11
+      }
     ],
     "method": "1. يُبخر الكسكس في كسكاس فوق قدر المرق. 2. يُقطع اللحم إلى قطع ويُقلى مع البصل والبهارات. 3. تُضاف الطماطم والماء وتُترك لتغلي. 4. تُضاف الخضار المقطعة والحمص المسلوق. 5. يُطهى الكسكس مع المرق حتى ينضج. 6. يُقدم في صحن كبير مع سكب المرق فوق الكسكس.",
     "description": "الطبق الوطني الجزائري بامتياز، يُحضر في المناسبات والأعياد. يجمع بين النكهات الغنية والخضروات الموسمية.",
@@ -26,13 +92,42 @@
     "authorLink": "https://instagram.com/chef_fatima",
     "date": "2025-03-06",
     "steps": [
-      "يُبخر الكسكس في كسكاس فوق قدر المرق.",
-      "يُقطع اللحم إلى قطع ويُقلى مع البصل والبهارات.",
-      "تُضاف الطماطم والماء وتُترك لتغلي.",
-      "تُضاف الخضار المقطعة والحمص المسلوق.",
-      "يُطهى الكسكس مع المرق حتى ينضج.",
-      "يُقدم في صحن كبير مع سكب المرق فوق الكسكس."
-    ]
+      {
+        "order": 1,
+        "text": "يُبخر الكسكس في كسكاس فوق قدر المرق.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُقطع اللحم إلى قطع ويُقلى مع البصل والبهارات.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "تُضاف الطماطم والماء وتُترك لتغلي.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تُضاف الخضار المقطعة والحمص المسلوق.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "يُطهى الكسكس مع المرق حتى ينضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 6,
+        "text": "يُقدم في صحن كبير مع سكب المرق فوق الكسكس.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   },
   {
     "id": 2,
@@ -42,18 +137,90 @@
     "badge": "تقليدي",
     "image": "https://i.ytimg.com/vi/Q3oj9mK4gEw/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCggYo6YEpj8u1tJNOabh9rXfpM3w",
     "ingredients": [
-      "دقيق",
-      "ماء",
-      "دجاج",
-      "بصل",
-      "ثوم",
-      "حمص",
-      "طماطم",
-      "معجون طماطم",
-      "فلفل أحمر",
-      "ملح",
-      "فلفل أسود",
-      "زيت"
+      {
+        "name": "دقيق",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "ماء",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "دجاج",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "ثوم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "حمص",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "فلفل أحمر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 10
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 11
+      },
+      {
+        "name": "زيت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 12
+      }
     ],
     "method": "1. يُعجن الدقيق مع الماء والملح للحصول على عجينة متماسكة. 2. تُقطع العجينة إلى قطع صغيرة وتُرقّ بشكل رقيق. 3. تُطهى قطع العجين في قدر مع مرق الدجاج. 4. يُحضر المرق بتسبيك الدجاج مع البصل والثوم والبهارات والطماطم والحمص. 5. تُضاف قطع العجين إلى المرق وتُترك لتتشرب النكهات. 6. تُقدم ساخنة.",
     "description": "طبق تقليدي من منطقة الأوراس، عبارة عن عجينة مقطعة صغيراً تُطهى في مرق غني بالدجاج والحمص.",
@@ -62,13 +229,42 @@
     "authorLink": "https://facebook.com/jdafatima",
     "date": "2025-03-05",
     "steps": [
-      "يُعجن الدقيق مع الماء والملح للحصول على عجينة متماسكة.",
-      "تُقطع العجينة إلى قطع صغيرة وتُرقّ بشكل رقيق.",
-      "تُطهى قطع العجين في قدر مع مرق الدجاج.",
-      "يُحضر المرق بتسبيك الدجاج مع البصل والثوم والبهارات والطماطم والحمص.",
-      "تُضاف قطع العجين إلى المرق وتُترك لتتشرب النكهات.",
-      "تُقدم ساخنة."
-    ]
+      {
+        "order": 1,
+        "text": "يُعجن الدقيق مع الماء والملح للحصول على عجينة متماسكة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "تُقطع العجينة إلى قطع صغيرة وتُرقّ بشكل رقيق.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "تُطهى قطع العجين في قدر مع مرق الدجاج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "يُحضر المرق بتسبيك الدجاج مع البصل والثوم والبهارات والطماطم والحمص.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "تُضاف قطع العجين إلى المرق وتُترك لتتشرب النكهات.",
+        "durationMinutes": null
+      },
+      {
+        "order": 6,
+        "text": "تُقدم ساخنة.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   },
   {
     "id": 3,
@@ -78,19 +274,97 @@
     "badge": "تقليدي",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGpDql0oMtuOek_sJHHxb_w6RB2jHCqhc-fw&s",
     "ingredients": [
-      "دقيق",
-      "ماء",
-      "لحم غنم",
-      "بصل",
-      "حمص",
-      "جزر",
-      "لفت",
-      "كوسة",
-      "طماطم",
-      "ملح",
-      "فلفل",
-      "كركم",
-      "زيت"
+      {
+        "name": "دقيق",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 1
+      },
+      {
+        "name": "ماء",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 2
+      },
+      {
+        "name": "لحم غنم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 3
+      },
+      {
+        "name": "بصل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 4
+      },
+      {
+        "name": "حمص",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 5
+      },
+      {
+        "name": "جزر",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 6
+      },
+      {
+        "name": "لفت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 7
+      },
+      {
+        "name": "كوسة",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 8
+      },
+      {
+        "name": "طماطم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 9
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 10
+      },
+      {
+        "name": "فلفل",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 11
+      },
+      {
+        "name": "كركم",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 12
+      },
+      {
+        "name": "زيت",
+        "quantity": null,
+        "unit": null,
+        "note": "",
+        "order": 13
+      }
     ],
     "method": "1. يُحضر العجين (سميد) ويُشكل إلى كرات صغيرة. 2. يُحمر اللحم مع البصل والبهارات. 3. تُضاف الخضار والحمص والماء، ويُطهى المرق. 4. تُضاف كرات العجين إلى المرق وتُطهى حتى تنضج. 5. يُقدم ساخناً.",
     "description": "طبق شعبي جزائري يشبه الكسكس لكن بحبيبات أكبر، يُقدم مع مرق اللحم والخضار.",
@@ -99,11 +373,36 @@
     "authorLink": "https://instagram.com/amina_cuisine",
     "date": "2025-03-04",
     "steps": [
-      "يُحضر العجين (سميد) ويُشكل إلى كرات صغيرة.",
-      "يُحمر اللحم مع البصل والبهارات.",
-      "تُضاف الخضار والحمص والماء، ويُطهى المرق.",
-      "تُضاف كرات العجين إلى المرق وتُطهى حتى تنضج.",
-      "يُقدم ساخناً."
-    ]
+      {
+        "order": 1,
+        "text": "يُحضر العجين (سميد) ويُشكل إلى كرات صغيرة.",
+        "durationMinutes": null
+      },
+      {
+        "order": 2,
+        "text": "يُحمر اللحم مع البصل والبهارات.",
+        "durationMinutes": null
+      },
+      {
+        "order": 3,
+        "text": "تُضاف الخضار والحمص والماء، ويُطهى المرق.",
+        "durationMinutes": null
+      },
+      {
+        "order": 4,
+        "text": "تُضاف كرات العجين إلى المرق وتُطهى حتى تنضج.",
+        "durationMinutes": null
+      },
+      {
+        "order": 5,
+        "text": "يُقدم ساخناً.",
+        "durationMinutes": null
+      }
+    ],
+    "prepTimeMinutes": null,
+    "cookTimeMinutes": null,
+    "servings": null,
+    "difficulty": null,
+    "relatedSlugs": []
   }
 ]
