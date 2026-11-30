@@ -2,7 +2,7 @@ const CACHE_NAME='kozina-dz-v7';
 const CACHE_PREFIX='kozina-dz-';
 const BASE_PATH=new URL('./',self.registration.scope).pathname;
 const APP_SHELL=[
- BASE_PATH,BASE_PATH+'index.html',BASE_PATH+'style/style-main.css',BASE_PATH+'style/ads.css',
+ BASE_PATH,BASE_PATH+'index.html',BASE_PATH+'style/style-main.css',BASE_PATH+'style/commun-recipes-pages.css',BASE_PATH+'style/ads.css',
  BASE_PATH+'javascript/js-main.js',BASE_PATH+'javascript/commun.js',BASE_PATH+'javascript/recipe-ui.js',
  BASE_PATH+'javascript/site-tags.js',BASE_PATH+'javascript/analytics.js',BASE_PATH+'javascript/favorites.js',BASE_PATH+'javascript/collection-pages.js',BASE_PATH+'javascript/recipe-engagement.js',BASE_PATH+'style/phase5-ux.css',BASE_PATH+'manifest.json',
  BASE_PATH+'data/algerien.json',BASE_PATH+'data/diet.json',BASE_PATH+'data/modern-desserts.json',
