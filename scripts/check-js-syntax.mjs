@@ -9,7 +9,7 @@ function collect(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (!ignored.has(entry.name)) collect(path.join(directory, entry.name));
-    } else if (entry.isFile() && /\\.js$/i.test(entry.name)) {
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.js')) {
       files.push(path.join(directory, entry.name));
     }
   }
@@ -34,7 +34,7 @@ for (const file of files) {
 console.log(`تم فحص الصياغة النحوية لـ ${files.length} ملف JavaScript.`);
 if (failures.length) {
   for (const failure of failures) {
-    console.error(`\\n✖ ${failure.file}\\n${failure.output}`);
+    console.error(['', `✖ ${failure.file}`, failure.output].join('\n'));
   }
   process.exit(1);
 }
