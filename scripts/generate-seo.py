@@ -90,7 +90,7 @@ def crumb_script(items):
 def add_breadcrumbs(text,rel,recipe):
     items=crumb_items(rel,recipe)
     if not items:return text
-    text=re.sub(r'<script\b(?=[^>]*application/ld\+json)[^>]*>[\s\S]*?BreadcrumbList[\s\S]*?</script>','',text,flags=re.I)
+    text=re.sub(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',lambda m: '' if 'BreadcrumbList' in m.group(1) else m.group(0),text,flags=re.I|re.S)
     text=text.replace('</head>',crumb_script(items)+'\n</head>',1)
     if 'class="breadcrumb"' not in text:
         prefix='../' if rel.startswith(('pages/','recipes/')) else ''
