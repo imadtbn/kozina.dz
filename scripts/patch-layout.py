@@ -143,6 +143,9 @@ def add_shared_assets(text: str, path: Path) -> str:
     loader = f'{prefix}javascript/site-tags.js'
     if css not in text:
         text = text.replace('</head>', f'  <link rel="stylesheet" href="{css}">\n</head>', 1)
+    phase_css = f'{prefix}style/phase5-ux.css'
+    if phase_css not in text:
+        text = text.replace('</head>', f'  <link rel="stylesheet" href="{phase_css}">\n</head>', 1)
     if loader not in text:
         text = text.replace('</head>', f'  <script src="{loader}" defer></script>\n</head>', 1)
     return text
@@ -203,6 +206,10 @@ def patch(path: Path) -> None:
     text = add_body_metadata(text, kind)
     text = add_shared_assets(text, path)
     text = add_ad_layout(text, kind)
+    if kind == 'recipe':
+        engagement = f'{prefix_for(path)}javascript/recipe-engagement.js'
+        if engagement not in text:
+            text = text.replace('</body>', f'  <script src="{engagement}" defer></script>\n</body>', 1)
     path.write_text(text, encoding='utf-8')
 
 
