@@ -92,7 +92,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "traditional-desserts"
   },
   {
     "id": 18,
@@ -192,7 +193,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "traditional-desserts"
   },
   {
     "id": 19,
@@ -306,7 +308,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "traditional-desserts"
   },
   {
     "id": 20,
@@ -403,7 +406,8 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "traditional-desserts"
   },
   {
     "id": 21,
@@ -493,6 +497,7 @@
     "cookTimeMinutes": null,
     "servings": null,
     "difficulty": null,
-    "relatedSlugs": []
+    "relatedSlugs": [],
+    "collection": "traditional-desserts"
   }
 ]
