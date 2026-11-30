@@ -33,7 +33,7 @@ self.addEventListener('fetch',event=>{
  }
  event.respondWith((async()=>{
   const cached=await caches.match(req);if(cached)return cached;
-  try{const response=await fetch(req);if(response.ok)event.waitUntil(cacheResponse(req,response));return response;}
+  try{const response=await fetch(req);if(response.ok)await cacheResponse(req,response);return response;}
   catch(error){return new Response('',{status:504,statusText:'Offline resource unavailable'});}
  })());
 });
