@@ -6,7 +6,8 @@
   "scripts": {
     "validate": "node scripts/validate-site.mjs",
     "test:links": "node scripts/check-local-links.mjs",
-    "test": "npm run validate && npm run test:links && npm run test:growth",
+    "test:js-syntax": "node scripts/check-js-syntax.mjs",
+    "test": "npm run validate && npm run test:links && npm run test:js-syntax && npm run test:growth",
     "build:recipes": "python3 scripts/build-recipes.py && python3 scripts/patch-layout.py && python3 scripts/generate-seo.py",
     "test:growth": "node scripts/validate-growth.mjs"
   }
