@@ -43,6 +43,12 @@ document.addEventListener('DOMContentLoaded', async function () {
         container.appendChild(ui.createCard(recipe, { onOpen: openModal }));
       });
     });
+    const seasonalGrid = document.getElementById('seasonal-cards');
+    if (seasonalGrid) {
+      seasonalGrid.replaceChildren();
+      allRecipes.filter(recipe => recipe.season || recipe.occasion).slice(0, 4)
+        .forEach(recipe => seasonalGrid.appendChild(ui.createCard(recipe, { onOpen: openModal })));
+    }
   }
 
   try {

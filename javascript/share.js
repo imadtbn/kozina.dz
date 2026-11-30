@@ -4,7 +4,9 @@
   function getShareData() {
     const title = document.querySelector('meta[property="og:title"]')?.content || document.title;
     const text = document.querySelector('meta[property="og:description"]')?.content || title;
-    return { title, text, url: window.location.href };
+    const canonical = document.querySelector('link[rel="canonical"]')?.href || window.location.href.split('?')[0];
+    const image = document.querySelector('meta[property="og:image"]')?.content || '';
+    return { title, text, url: canonical, image };
   }
 
   function openShare(url) {
@@ -47,7 +49,7 @@
         const links = {
           whatsapp: `https://wa.me/?text=${encodedText}%20${encodedUrl}`,
           facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-          telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
+          telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,\n          x: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,\n          pinterest: `https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&media=${encodeURIComponent(data.image)}&description=${encodedText}`,
         };
         if (links[network]) openShare(links[network]);
       });

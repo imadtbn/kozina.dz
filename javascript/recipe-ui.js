@@ -38,6 +38,8 @@
     image.src = safeUrl(imagePath, ['http:', 'https:']) || (inPages ? '../images/couscous.jpg' : 'images/couscous.jpg');
     image.alt = alt || 'صورة وصفة';
     image.loading = 'lazy';
+    image.decoding = 'async';
+    image.fetchPriority = 'low';
     image.width = 640;
     image.height = 420;
     image.addEventListener('error', function () {
@@ -79,43 +81,53 @@
     card.dataset.id = recipe.id;
     card.dataset.category = recipe.category || '';
     card.dataset.search = normalizeText(recipeText(recipe));
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `عرض ملخص وصفة ${recipe.title}`);
-    card.setAttribute('aria-haspopup', 'dialog');
-    card.setAttribute('aria-controls', 'recipeModal');
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', 'وصفة: ' + recipe.title);
 
     const imageBox = makeElement('div', 'card-image');
     imageBox.appendChild(createImage(recipe.image, recipe.title));
     if (recipe.badge) imageBox.appendChild(makeElement('span', 'card-badge', recipe.badge));
+    const favorite = makeElement('button', 'favorite-toggle', '♡');
+    favorite.type = 'button';
+    favorite.dataset.favorite = '';
+    favorite.dataset.recipeSlug = recipe.slug || '';
+    favorite.dataset.recipeTitle = recipe.title || '';
+    favorite.setAttribute('aria-pressed', String(!!(window.KozinaFavorites && window.KozinaFavorites.has(recipe.slug))));
+    favorite.setAttribute('aria-label', 'أضف ' + recipe.title + ' إلى المفضلة');
+    imageBox.appendChild(favorite);
 
     const content = makeElement('div', 'card-content');
-    content.appendChild(makeElement('h3', '', recipe.title));
+    const titleLink = makeElement('a', 'recipe-card-title', recipe.title);
+    titleLink.href = getRecipePageUrl(recipe);
+    titleLink.addEventListener('click', function () {
+      window.KozinaAnalytics?.track('recipe_visit', { recipe_slug: recipe.slug || '' });
+    });
+    content.appendChild(titleLink);
     const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients.map(ingredientLabel).join('، ') : (recipe.ingredients || '');
-    content.appendChild(makeElement('p', 'ingredients', `مقادير: ${ingredients}`));
+    content.appendChild(makeElement('p', 'ingredients', 'مقادير: ' + ingredients));
     const facts = recipeFacts(recipe);
     if (facts) content.appendChild(makeElement('p', 'recipe-card-facts', facts));
+    if (recipe.season || recipe.occasion) {
+      content.appendChild(makeElement('span', 'recipe-season-label', recipe.season || recipe.occasion));
+    }
 
     const footer = makeElement('div', 'card-footer');
     const date = makeElement('span', 'date');
     date.appendChild(makeElement('i', 'far fa-calendar-alt'));
-    date.appendChild(document.createTextNode(` ${recipe.date || ''}`));
+    date.appendChild(document.createTextNode(' ' + (recipe.date || '')));
     footer.appendChild(date);
-    footer.appendChild(makeElement('span', 'author', `نشر: ${recipe.author || 'كوزينة DZ'}`));
+    footer.appendChild(makeElement('span', 'author', 'نشر: ' + (recipe.author || 'كوزينة DZ')));
     content.appendChild(footer);
-
     card.appendChild(imageBox);
     card.appendChild(content);
 
     const open = function () {
       if (typeof opts.onOpen === 'function') opts.onOpen(recipe);
+      window.KozinaAnalytics?.track('recipe_preview', { recipe_slug: recipe.slug || '' });
     };
-    card.addEventListener('click', open);
-    card.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        open();
-      }
+    card.addEventListener('click', function (event) {
+      if (event.target.closest('button,a')) return;
+      open();
     });
     return card;
   }
