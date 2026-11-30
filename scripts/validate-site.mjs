@@ -45,7 +45,7 @@ for(const page of htmlFiles){
  if((h.match(/<section\b/gi)||[]).length!==(h.match(/<\/section>/gi)||[]).length)fail.push(page+': section tags are unbalanced');
  for(const m of h.matchAll(/\b(?:href|src|poster|action)=["']([^"']+)["']/gi)){const p=localPath(page,m[1].trim());if(p){checked++;if(!exists(p))fail.push(page+': missing local reference '+m[1]+' -> '+p);}}
  if(page.startsWith('recipes/')&&page!=='recipes/recipe.html'){
-  if(!/application\\/ld\\+json/i.test(h))fail.push(page+': Recipe structured data missing');
+  if(!/application\/ld\+json/i.test(h))fail.push(page+': Recipe structured data missing');
   if(!/class="recipe-facts"/.test(h))fail.push(page+': recipe facts block missing');
   if(!/class="related-recipes"/.test(h))fail.push(page+': related recipes block missing');
 }
