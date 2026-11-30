@@ -370,11 +370,11 @@ for recipe in recipes:
         for item in recipes:
             if item['slug'] == recipe['slug']:
                 continue
-            same_category = item.get('category') == recipe.get('category')
+            same_category = item.get('collection') == recipe.get('collection')
             target_names = {ingredient_name(value) for value in item.get('ingredients', []) if ingredient_name(value)}
             overlap = len(source_names & target_names)
             if same_category or overlap:
-                candidates.append((overlap + (2 if same_category else 0), item))
+                candidates.append((overlap + (3 if same_category else 0), item))
         matches = [item for _, item in sorted(candidates, key=lambda pair: pair[0], reverse=True)[:3]]
     recipe['_relatedRecipes'] = matches[:3]
 
