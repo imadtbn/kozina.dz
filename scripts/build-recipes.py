@@ -240,11 +240,13 @@ def schema(recipe: dict) -> str:
         '@context': 'https://schema.org',
         '@type': 'Recipe',
         'name': recipe['title'],
-        'image': [image_url(recipe['image'])],
-        'author': {'@type': 'Person', 'name': recipe.get('author') or 'كوزينة DZ'},
+        'image': [absolute_image_url(recipe['image'])],
+        'author': {'@type': 'Organization', 'name': 'كوزينة DZ', 'url': 'https://imadtbn.github.io/kozina.dz/'},
+        'mainEntityOfPage': f'https://imadtbn.github.io/kozina.dz/recipes/{recipe["slug"]}.html',
         'datePublished': recipe.get('date'),
         'description': recipe.get('description'),
         'recipeCategory': recipe.get('category'),
+        'recipeCuisine': 'Algerian',
         'recipeIngredient': [ingredient_name(item) for item in recipe.get('ingredients', [])],
         'recipeInstructions': [
             {'@type': 'HowToStep', 'position': index, 'text': item}
